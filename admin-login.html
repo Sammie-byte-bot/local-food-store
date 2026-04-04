@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login — Local Food Stop</title>
+    <link rel="icon" href="https://fav.farm/🔐" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      :root {
+        --green: #0d6639;
+        --green-dark: #094d2b;
+        --green-mid: #1a8a4a;
+        --green-light: #d1fae5;
+        --green-pale: #f0fdf4;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --error: #dc2626;
+        --error-bg: #fee2e2;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        font-family: "Outfit", sans-serif;
+      }
+
+      body {
+        display: flex;
+        min-height: 100vh;
+        background: #f8fafc;
+      }
+
+      /* ── Left panel ── */
+      .left {
+        width: 45%;
+        background: linear-gradient(
+          145deg,
+          var(--green-dark) 0%,
+          var(--green) 50%,
+          #1a8a4a 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 48px;
+        position: relative;
+        overflow: hidden;
+      }
+      .left::before {
+        content: "";
+        position: absolute;
+        top: -80px;
+        right: -80px;
+        width: 320px;
+        height: 320px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 50%;
+      }
+      .left::after {
+        content: "";
+        position: absolute;
+        bottom: -100px;
+        left: -60px;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 50%;
+      }
+      .brand {
+        position: relative;
+        z-index: 1;
+      }
+      .brand-icon {
+        width: 52px;
+        height: 52px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .brand h1 {
+        font-family: "Syne", sans-serif;
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .brand p {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 0.9rem;
+        margin-top: 8px;
+        font-weight: 300;
+      }
+      .left-footer {
+        position: relative;
+        z-index: 1;
+      }
+      .access-notice {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        padding: 18px 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .access-notice i {
+        color: rgba(255, 255, 255, 0.8);
+        margin-top: 2px;
+        font-size: 0.9rem;
+      }
+      .access-notice p {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+      .access-notice strong {
+        color: #fff;
+      }
+      .dots {
+        display: flex;
+        gap: 6px;
+        margin-top: 20px;
+      }
+      .dots span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+      }
+      .dots span:first-child {
+        background: #fff;
+        width: 20px;
+        border-radius: 3px;
+      }
+
+      /* ── Right panel ── */
+      .right {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 32px;
+      }
+      .form-box {
+        width: 100%;
+        max-width: 420px;
+      }
+      .form-header {
+        margin-bottom: 36px;
+      }
+      .form-header h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .form-header p {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin-top: 6px;
+      }
+
+      .field {
+        margin-bottom: 20px;
+      }
+      .field label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 7px;
+        letter-spacing: 0.01em;
+      }
+      .input-wrap {
+        position: relative;
+      }
+      .input-wrap i.prefix {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        font-size: 0.85rem;
+        pointer-events: none;
+      }
+      .input-wrap input {
+        width: 100%;
+        padding: 12px 14px 12px 40px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.9rem;
+        color: var(--text);
+        background: #fff;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        outline: none;
+      }
+      .input-wrap input:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px rgba(13, 102, 57, 0.1);
+      }
+      .input-wrap input.error-input {
+        border-color: var(--error);
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+      }
+      .toggle-pw {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--muted);
+        font-size: 0.85rem;
+        padding: 4px;
+        transition: color 0.2s;
+      }
+      .toggle-pw:hover {
+        color: var(--green);
+      }
+
+      /* error message */
+      .error-msg {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        background: var(--error-bg);
+        border: 1px solid #fca5a5;
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin-bottom: 20px;
+        font-size: 0.83rem;
+        color: var(--error);
+        font-weight: 500;
+      }
+      .error-msg.show {
+        display: flex;
+      }
+
+      /* submit button */
+      .submit-btn {
+        width: 100%;
+        padding: 13px;
+        background: var(--green);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-family: "Syne", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        letter-spacing: 0.01em;
+        margin-top: 8px;
+      }
+      .submit-btn:hover:not(:disabled) {
+        background: var(--green-dark);
+      }
+      .submit-btn:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+      .submit-btn:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+      .submit-btn .spinner {
+        display: none;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+      }
+      .submit-btn.loading .spinner {
+        display: inline-block;
+      }
+      .submit-btn.loading .btn-text {
+        display: none;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .form-footer {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .form-footer i {
+        color: var(--green);
+      }
+
+      /* success state */
+      .success-box {
+        display: none;
+        text-align: center;
+        padding: 20px 0;
+      }
+      .success-box .check-icon {
+        width: 64px;
+        height: 64px;
+        background: var(--green-light);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        color: var(--green);
+        margin: 0 auto 20px;
+      }
+      .success-box h3 {
+        font-family: "Syne", sans-serif;
+        font-size: 1.2rem;
+        color: var(--text);
+      }
+      .success-box p {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-top: 6px;
+      }
+
+      /* responsive */
+      @media (max-width: 768px) {
+        .left {
+          display: none;
+        }
+        .right {
+          padding: 24px 20px;
+          align-items: flex-start;
+          padding-top: 60px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LEFT -->
+    <div class="left">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-bowl-food"></i></div>
+        <h1>Local Food Stop<br />Admin Portal</h1>
+        <p>
+          Manage orders, track revenue,<br />and oversee your food business.
+        </p>
+      </div>
+      <div class="left-footer">
+        <div class="access-notice">
+          <i class="fa-solid fa-shield-halved"></i>
+          <p>
+            <strong>Restricted Access</strong><br />
+            This portal is for authorised administrators only. Unauthorised
+            access attempts are logged.
+          </p>
+        </div>
+        <div class="dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <div class="form-box">
+        <div class="form-header">
+          <h2>Admin Sign In</h2>
+          <p>Enter your administrator credentials to continue.</p>
+        </div>
+
+        <!-- Error -->
+        <div class="error-msg" id="error-msg">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="error-text">Invalid email or password.</span>
+        </div>
+
+        <!-- Form -->
+        <div id="login-form">
+          <div class="field">
+            <label for="email">Email Address</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-envelope prefix"></i>
+              <input
+                type="email"
+                id="email"
+                placeholder="admin@localfoodstop.com"
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock prefix"></i>
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+              <button
+                class="toggle-pw"
+                id="toggle-pw"
+                type="button"
+                tabindex="-1"
+              >
+                <i class="fa-solid fa-eye" id="eye-icon"></i>
+              </button>
+            </div>
+          </div>
+
+          <button class="submit-btn" id="login-btn">
+            <div class="spinner"></div>
+            <span class="btn-text"
+              ><i class="fa-solid fa-right-to-bracket"></i> Sign In to
+              Dashboard</span
+            >
+          </button>
+        </div>
+
+        <!-- Success -->
+        <div class="success-box" id="success-box">
+          <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+          <h3>Welcome back, Admin!</h3>
+          <p>Redirecting to dashboard…</p>
+        </div>
+
+        <div class="form-footer">
+          <i class="fa-solid fa-circle-info"></i>
+          <span
+            >Only accounts with admin privileges can access this portal. Contact
+            the system owner if you need access.</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getAuth,
+        signInWithEmailAndPassword,
+        onAuthStateChanged,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyB0uycI169UF28ZDvfxxkAx_3M9GHna2VU",
+        authDomain: "local-food-stop.firebaseapp.com",
+        databaseURL: "https://local-food-stop-default-rtdb.firebaseio.com",
+        projectId: "local-food-stop",
+        storageBucket: "local-food-stop.firebasestorage.app",
+        messagingSenderId: "958081753402",
+        appId: "1:958081753402:web:a24887b9d050c04c377003",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+
+      const ADMIN_UID = "qgsIXrArhqWjP1CfVFj41jRwiDm2";
+
+      // ── If already logged in as admin, redirect immediately ──────────
+      onAuthStateChanged(auth, (user) => {
+        if (user && user.uid === ADMIN_UID) {
+          window.location.href = "admin.html";
+        }
+      });
+
+      // ── UI refs ──────────────────────────────────────────────────────
+      const emailInput = document.getElementById("email");
+      const pwInput = document.getElementById("password");
+      const loginBtn = document.getElementById("login-btn");
+      const errorMsg = document.getElementById("error-msg");
+      const errorText = document.getElementById("error-text");
+      const successBox = document.getElementById("success-box");
+      const loginForm = document.getElementById("login-form");
+      const togglePw = document.getElementById("toggle-pw");
+      const eyeIcon = document.getElementById("eye-icon");
+
+      // ── Toggle password visibility ───────────────────────────────────
+      togglePw.addEventListener("click", () => {
+        const isText = pwInput.type === "text";
+        pwInput.type = isText ? "password" : "text";
+        eyeIcon.className = isText
+          ? "fa-solid fa-eye"
+          : "fa-solid fa-eye-slash";
+      });
+
+      // ── Clear error on type ──────────────────────────────────────────
+      [emailInput, pwInput].forEach((el) => {
+        el.addEventListener("input", () => {
+          errorMsg.classList.remove("show");
+          el.classList.remove("error-input");
+        });
+      });
+
+      // ── Enter key support ────────────────────────────────────────────
+      pwInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") loginBtn.click();
+      });
+
+      // ── Login ────────────────────────────────────────────────────────
+      loginBtn.addEventListener("click", async () => {
+        const email = emailInput.value.trim();
+        const password = pwInput.value;
+
+        // Basic client-side validation
+        if (!email) {
+          showError("Please enter your email address.");
+          emailInput.classList.add("error-input");
+          emailInput.focus();
+          return;
+        }
+        if (!password) {
+          showError("Please enter your password.");
+          pwInput.classList.add("error-input");
+          pwInput.focus();
+          return;
+        }
+
+        setLoading(true);
+
+        try {
+          const credential = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password,
+          );
+          const user = credential.user;
+
+          // Check admin UID
+          if (user.uid !== ADMIN_UID) {
+            await auth.signOut();
+            showError(
+              "Access denied. This account does not have admin privileges.",
+            );
+            setLoading(false);
+            return;
+          }
+
+          // Success!
+          loginForm.style.display = "none";
+          successBox.style.display = "block";
+          setTimeout(() => {
+            window.location.href = "admin.html";
+          }, 1200);
+        } catch (err) {
+          setLoading(false);
+          showError(friendlyError(err.code));
+        }
+      });
+
+      function setLoading(state) {
+        loginBtn.disabled = state;
+        loginBtn.classList.toggle("loading", state);
+      }
+
+      function showError(msg) {
+        errorText.textContent = msg;
+        errorMsg.classList.add("show");
+      }
+
+      function friendlyError(code) {
+        const map = {
+          "auth/invalid-email": "The email address is badly formatted.",
+          "auth/user-not-found": "No admin account found with this email.",
+          "auth/wrong-password": "Incorrect password. Please try again.",
+          "auth/invalid-credential":
+            "Invalid email or password. Please try again.",
+          "auth/too-many-requests":
+            "Too many failed attempts. Please wait a moment and try again.",
+          "auth/user-disabled": "This account has been disabled.",
+          "auth/network-request-failed":
+            "Network error. Check your connection and try again.",
+        };
+        return map[code] || "Sign-in failed. Please try again.";
+      }
+    </script>
+  </body>
+</html>

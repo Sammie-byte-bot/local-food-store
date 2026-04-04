@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout — Local Food Stop</title>
+    <link rel="icon" href="https://fav.farm/✨" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --primary:#166534; --secondary:#92400e; --accent:#d1fae5;
+        --bg:#fafff7; --surface:#ecfdf5; --text:#14532d; --muted:#6b7280;
+        --border:#bbf7d0; --nav-bg:rgba(250,255,247,0.92);
+      }
+      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+      html{scroll-behavior:smooth}
+      body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;line-height:1.7}
+      h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.18;letter-spacing:-.025em;color:var(--text)}
+
+      .btn-primary{background:var(--primary);color:#fff;font-weight:700;padding:.8rem 2rem;border-radius:9999px;transition:all .3s;display:inline-flex;align-items:center;cursor:pointer;border:none;text-decoration:none;font-family:"DM Sans",sans-serif;font-size:.95rem}
+      .btn-primary:hover:not(:disabled){background:#14532d;transform:translateY(-2px);box-shadow:0 8px 28px rgba(22,101,52,.3)}
+      .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
+      .btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary);padding:.8rem 2rem;border-radius:9999px;transition:all .3s;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none;font-weight:600;font-family:"DM Sans",sans-serif;font-size:.95rem}
+      .btn-outline:hover{background:var(--primary);color:#fff}
+
+      .surface-card{background:var(--surface);border:1px solid var(--border);border-radius:1rem}
+
+      /* Hero */
+      .hero-wrap{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:42vh}
+      .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+      .hero-overlay{position:absolute;inset:0;background:rgba(5,25,15,.6);z-index:1}
+      .hero-content{position:relative;z-index:2;text-align:center;padding:4rem 1rem;color:#fff}
+
+      /* Nav */
+      .nav-glass{background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+      .nav-link{color:var(--text);font-weight:500;text-decoration:none;transition:color .2s;font-size:.9rem}
+      .nav-link:hover{color:var(--primary)}
+
+      /* Inputs */
+      .form-input{background:white;border:1.5px solid var(--border);color:var(--text);border-radius:.75rem;padding:.85rem 1rem;width:100%;transition:border-color .2s,box-shadow .2s;outline:none;font-family:"DM Sans",sans-serif;font-size:.9rem}
+      .form-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(22,101,52,.12)}
+      .form-input.error{border-color:#ef4444}
+
+      /* Step dots */
+      .step-rail{display:flex;align-items:center;gap:0;margin-bottom:2rem;position:relative}
+      .step-rail::before{content:"";position:absolute;top:20px;left:20px;right:20px;height:2px;background:var(--border);z-index:0}
+      .step-node{flex:1;text-align:center;position:relative;z-index:1}
+      .step-dot{width:40px;height:40px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;transition:all .3s;background:#e5e7eb;color:#9ca3af;border:2px solid #e5e7eb}
+      .step-dot.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 0 0 5px rgba(22,101,52,.15)}
+      .step-dot.done{background:var(--primary);color:#fff;border-color:var(--primary)}
+      .step-lbl{font-size:.75rem;font-weight:600;color:#9ca3af;transition:color .3s}
+      .step-lbl.active,.step-lbl.done{color:var(--primary)}
+
+      /* Payment options */
+      .pay-opt{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-radius:.75rem;cursor:pointer;border:1.5px solid var(--border);background:white;transition:all .2s;margin-bottom:.75rem}
+      .pay-opt:hover{border-color:var(--primary)}
+      .pay-opt.selected{border-color:var(--primary);background:rgba(22,101,52,.05);box-shadow:0 0 0 3px rgba(22,101,52,.1)}
+      .pay-opt input{width:auto;flex-shrink:0}
+
+      /* Toast */
+      #toasts{position:fixed;bottom:1.5rem;right:1.5rem;z-index:10000;display:flex;flex-direction:column;gap:.6rem}
+      .t{padding:.9rem 1.3rem;border-radius:.75rem;font-size:.88rem;font-weight:500;display:flex;align-items:center;gap:.6rem;min-width:260px;box-shadow:0 8px 28px rgba(0,0,0,.15);animation:tslide .3s ease}
+      .t.success{background:var(--primary);color:#fff}
+      .t.error{background:#dc2626;color:#fff}
+      @keyframes tslide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+      .footer-link{color:var(--muted);text-decoration:none;font-size:.9rem;transition:color .2s}
+      .footer-link:hover{color:var(--primary)}
+      .soc-icon{width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;color:var(--muted);transition:all .2s;text-decoration:none}
+      .soc-icon:hover{background:var(--primary);border-color:var(--primary);color:#fff;transform:translateY(-2px)}
+
+      #mobile-menu a{display:block;padding:.7rem 1.5rem;color:var(--text);text-decoration:none;font-weight:500;border-bottom:1px solid var(--border)}
+      #mobile-menu a:hover{color:var(--primary);background:rgba(22,101,52,.04)}
+    </style>
+  </head>
+  <body>
+    <div id="toasts"></div>
+
+    <!-- NAV -->
+    <nav class="nav-glass sticky top-0 z-50 py-4">
+      <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+        <a href="index.html" style="display:flex;align-items:center;gap:.5rem;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:800;color:var(--primary);text-decoration:none">
+          <i class="fa-solid fa-utensils"></i> Local Food Stop
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="menu.html" class="nav-link">Menu</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="login.html" class="nav-link">Login</a>
+          <a href="cart.html" class="nav-link" style="position:relative">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cart-count" style="position:absolute;top:-8px;right:-8px;background:var(--accent);color:var(--primary);font-size:.65rem;font-weight:700;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center">0</span>
+          </a>
+        </div>
+        <button id="menu-btn" class="md:hidden text-2xl" style="background:none;border:none;color:var(--text);cursor:pointer"><i class="fa-solid fa-bars"></i></button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full shadow-lg" style="background:var(--surface)">
+        <a href="index.html">Home</a><a href="menu.html">Menu</a>
+        <a href="about.html">About</a><a href="contact.html">Contact</a>
+        <a href="login.html">Login</a><a href="cart.html">Cart</a>
+      </div>
+    </nav>
+
+    <!-- HERO
+         Using a stable Unsplash direct photo URL — no API key needed.
+         If the first image fails the onerror fallback kicks in automatically.
+    -->
+    <section class="hero-wrap">
+      <img
+        class="hero-img"
+        src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&q=80&auto=format&fit=crop"
+        alt="Delicious food"
+        loading="eager"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=1920&q=80&auto=format&fit=crop'"
+      />
+      <div class="hero-overlay"></div>
+      <div class="hero-content" data-aos="fade-up">
+        <h1 style="font-size:clamp(2rem,5vw,3.5rem);color:#fff;margin-bottom:.75rem">Complete Your Order</h1>
+        <p style="font-size:1.1rem;color:rgba(255,255,255,.88);max-width:480px;margin:0 auto">
+          Just a few steps away from enjoying authentic Kenyan flavours.
+        </p>
+      </div>
+    </section>
+
+    <!-- CHECKOUT BODY -->
+    <main style="padding:3.5rem 1rem;background:var(--bg)">
+      <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:2rem" id="checkout-grid">
+
+        <!-- LEFT: Form -->
+        <div class="surface-card" style="padding:2rem 2.5rem" data-aos="fade-up" id="form-col">
+
+          <!-- Step rail -->
+          <div class="step-rail">
+            <div class="step-node" id="sn1">
+              <div class="step-dot active" id="sd1"><i class="fa-solid fa-user"></i></div>
+              <div class="step-lbl active">Your Info</div>
+            </div>
+            <div class="step-node" id="sn2">
+              <div class="step-dot" id="sd2"><i class="fa-solid fa-truck"></i></div>
+              <div class="step-lbl">Delivery</div>
+            </div>
+            <div class="step-node" id="sn3">
+              <div class="step-dot" id="sd3"><i class="fa-solid fa-credit-card"></i></div>
+              <div class="step-lbl">Payment</div>
+            </div>
+          </div>
+
+          <!-- STEP 1 -->
+          <div id="step1" class="step-panel">
+            <h2 style="font-size:1.6rem;margin-bottom:1.5rem;color:var(--primary)">1. Your Contact Details</h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+              <div>
+                <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:.4rem">Full Name *</label>
+                <input class="form-input" type="text" id="f-name" placeholder="e.g. Samuel Munyambu" autocomplete="name"/>
+                <p class="hidden" id="e-name" style="color:#ef4444;font-size:.75rem;margin-top:.3rem">Please enter your full name.</p>
+              </div>
+              <div>
+                <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:.4rem">Email *</label>
+                <input class="form-input" type="email" id="f-email" placeholder="you@example.com" autocomplete="email"/>
+                <p class="hidden" id="e-email" style="color:#ef4444;font-size:.75rem;margin-top:.3rem">Please enter a valid email.</p>
+              </div>
+            </div>
+            <div style="margin-bottom:1.5rem">
+              <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:.4rem">Phone Number *</label>
+              <input class="form-input" type="tel" id="f-phone" placeholder="+254 7XX XXX XXX" autocomplete="tel"/>
+              <p class="hidden" id="e-phone" style="color:#ef4444;font-size:.75rem;margin-top:.3rem">Please enter a valid phone number.</p>
+            </div>
+            <div style="display:flex;justify-content:flex-end">
+              <button type="button" class="btn-primary" id="btn-next1">Next: Delivery <i class="fa-solid fa-arrow-right" style="margin-left:.5rem"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div id="step2" class="step-panel hidden">
+            <h2 style="font-size:1.6rem;margin-bottom:1.5rem;color:var(--primary)">2. Delivery Address</h2>
+            <div style="margin-bottom:1rem">
+              <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:.4rem">Street / Estate / Building *</label>
+              <input class="form-input" type="text" id="f-street" placeholder="e.g. Westlands, Mpaka Road, Apt 4B" autocomplete="street-address"/>
+              <p class="hidden" id="e-street" style="color:#ef4444;font-size:.75rem;margin-top:.3rem">Please enter your address.</p>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+              <div>
+                <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:.4rem">City *</label>
+                <input class="form-input" type="text" id="f-city" placeholder="Nairobi" autocomplete="address-level2"/>
+                <p class="hidden" id="e-city" style="color:#ef4444;font-size:.75rem;margin-top:.3rem">Please enter your city.</p>
+              </div>
+              <div>
+                <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:.4rem">Postal Code</label>
+                <input class="form-input" type="text" id="f-postal" placeholder="00100" autocomplete="postal-code"/>
+              </div>
+            </div>
+            <div style="margin-bottom:1rem">
+              <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:.4rem">Preferred Delivery Time</label>
+              <select class="form-input" id="f-time">
+                <option value="ASAP">As soon as possible</option>
+                <option value="1hr">Within 1 hour</option>
+                <option value="2hr">Within 2 hours</option>
+                <option value="today-afternoon">Today Afternoon (1PM–5PM)</option>
+                <option value="today-evening">Today Evening (5PM–9PM)</option>
+              </select>
+            </div>
+            <div style="margin-bottom:1.5rem">
+              <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:.4rem">Delivery Notes <span style="font-weight:400;opacity:.6">(optional)</span></label>
+              <textarea class="form-input" id="f-notes" rows="3" placeholder="Gate number, landmark, special instructions…" style="resize:vertical"></textarea>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+              <button type="button" class="btn-outline" id="btn-back2"><i class="fa-solid fa-arrow-left" style="margin-right:.5rem"></i> Back</button>
+              <button type="button" class="btn-primary" id="btn-next2">Next: Payment <i class="fa-solid fa-arrow-right" style="margin-left:.5rem"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div id="step3" class="step-panel hidden">
+            <h2 style="font-size:1.6rem;margin-bottom:1.5rem;color:var(--primary)">3. Payment Method</h2>
+
+            <label class="pay-opt selected" id="opt-mpesa">
+              <input type="radio" name="paymentMethod" value="mpesa" checked/>
+              <div style="flex:1">
+                <p style="font-weight:600;color:var(--text)">M-Pesa (Mobile Money)</p>
+                <p style="font-size:.82rem;color:var(--muted)">Pay via Safaricom M-Pesa. Enter your confirmation code below.</p>
+              </div>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/M-PESA_logo.svg/200px-M-PESA_logo.svg.png" alt="M-Pesa" style="height:26px;width:auto;object-fit:contain"/>
+            </label>
+
+            <label class="pay-opt" id="opt-cashOnDelivery">
+              <input type="radio" name="paymentMethod" value="cashOnDelivery"/>
+              <div style="flex:1">
+                <p style="font-weight:600;color:var(--text)">Cash on Delivery</p>
+                <p style="font-size:.82rem;color:var(--muted)">Pay with cash when your order arrives.</p>
+              </div>
+              <i class="fa-solid fa-money-bill-wave" style="font-size:1.4rem;color:var(--muted)"></i>
+            </label>
+
+            <label class="pay-opt" id="opt-creditCard">
+              <input type="radio" name="paymentMethod" value="creditCard"/>
+              <div style="flex:1">
+                <p style="font-weight:600;color:var(--text)">Credit / Debit Card</p>
+                <p style="font-size:.82rem;color:var(--muted)">Visa, Mastercard — secure online payment.</p>
+              </div>
+              <div style="display:flex;gap:.5rem;font-size:1.4rem;color:var(--muted)">
+                <i class="fa-brands fa-cc-visa"></i><i class="fa-brands fa-cc-mastercard"></i>
+              </div>
+            </label>
+
+            <!-- M-Pesa code (visible only when mpesa selected) -->
+            <div id="mpesa-wrap" style="margin-top:.5rem;margin-bottom:1rem">
+              <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:.4rem">
+                M-Pesa Confirmation Code <span style="font-weight:400;opacity:.6">(optional — pay first, then paste code)</span>
+              </label>
+              <input class="form-input" type="text" id="f-mpesa" placeholder="e.g. RGX1A2BC3" style="font-family:monospace;letter-spacing:.05em"/>
+              <p style="font-size:.75rem;color:var(--muted);margin-top:.4rem">Pay KES <strong id="pay-total-display">0</strong> to our till/paybill, then enter the SMS confirmation code above.</p>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.5rem">
+              <button type="button" class="btn-outline" id="btn-back3"><i class="fa-solid fa-arrow-left" style="margin-right:.5rem"></i> Back</button>
+              <button type="button" class="btn-primary" id="btn-place">
+                <span id="place-lbl">Place Order</span>
+                <span id="place-spin" class="hidden" style="margin-left:.5rem"><i class="fa-solid fa-spinner fa-spin"></i></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- DONE -->
+          <div id="step-done" class="hidden" style="text-align:center;padding:3rem 1rem">
+            <div style="font-size:5rem;margin-bottom:1rem">🎉</div>
+            <h2 style="font-size:2rem;color:var(--primary);margin-bottom:.5rem">Order Placed!</h2>
+            <p style="color:var(--muted);margin-bottom:.25rem">Your order has been saved and will be confirmed shortly.</p>
+            <p style="font-size:.9rem;color:var(--muted)">Reference: <strong id="order-ref" style="color:var(--primary);font-family:monospace;font-size:1rem"></strong></p>
+            <a href="menu.html" class="btn-primary" style="margin-top:2rem;display:inline-flex">🍽 Back to Menu</a>
+          </div>
+
+        </div><!-- /form-col -->
+
+        <!-- RIGHT: Order Summary -->
+        <div data-aos="fade-up" data-aos-delay="120" id="summary-col">
+          <div class="surface-card" style="padding:2rem;position:sticky;top:90px">
+            <h3 style="font-size:1.4rem;font-weight:700;color:var(--primary);margin-bottom:1.25rem">Order Summary</h3>
+
+            <div id="cart-summary" style="margin-bottom:1rem">
+              <p style="color:var(--muted);font-size:.88rem">Loading cart…</p>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:1rem;margin-top:.5rem">
+              <div style="display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:.5rem">
+                <span style="color:var(--muted)">Subtotal</span>
+                <span id="s-sub" style="font-weight:600">KSh 0</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:.75rem">
+                <span style="color:var(--muted)">Delivery Fee</span>
+                <span id="s-del" style="font-weight:600">KSh 300</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:1.1rem;font-weight:800;color:var(--primary)">
+                <span>Total</span>
+                <span id="s-tot">KSh 300</span>
+              </div>
+            </div>
+
+            <div style="margin-top:1.5rem">
+              <label style="display:block;font-size:.82rem;font-weight:600;margin-bottom:.4rem">Promo / Coupon Code</label>
+              <div style="display:flex;gap:.5rem">
+                <input class="form-input" type="text" id="f-coupon" placeholder="Enter code" style="border-radius:.75rem 0 0 .75rem"/>
+                <button type="button" onclick="applyCoupon()" style="background:var(--primary);color:#fff;border:none;padding:.85rem 1.1rem;border-radius:0 9999px 9999px 0;cursor:pointer;font-weight:700;white-space:nowrap;font-family:'DM Sans',sans-serif">Apply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /checkout-grid -->
+    </main>
+
+    <!-- FOOTER -->
+    <footer style="background:#ecfdf5;border-top:1px solid #bbf7d0">
+      <div style="background:var(--primary);padding:2.5rem 1rem">
+        <div style="max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem">
+          <div>
+            <h3 style="font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:.25rem">Never Miss a Flavorful Update!</h3>
+            <p style="color:rgba(255,255,255,.8);font-size:.9rem">Subscribe for new menu items and offers.</p>
+          </div>
+          <form onsubmit="event.preventDefault();showToast('Subscribed! 🎉','success')" style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <input type="email" required placeholder="your@email.com" style="background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:9999px;padding:.7rem 1.2rem;width:220px;max-width:100%;outline:none;font-family:'DM Sans',sans-serif"/>
+            <button type="submit" style="background:#fff;color:var(--primary);font-weight:700;padding:.7rem 1.5rem;border-radius:9999px;border:none;cursor:pointer">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div style="max-width:900px;margin:0 auto;padding:2rem 1rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem">
+        <p style="color:var(--muted);font-size:.85rem">&copy; 2026 Local Food Stop. All rights reserved.</p>
+        <div style="display:flex;gap:.6rem">
+          <a href="#" class="soc-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="soc-icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="soc-icon"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="soc-icon"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Firebase module -->
+    <script type="module">
+      /* ══════════════════════════════════════════════════════════════════════
+         FIREBASE — imported directly, no local firebase-config.js dependency
+      ══════════════════════════════════════════════════════════════════════ */
+      import { initializeApp }      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+      import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+      const fbConfig = {
+        apiKey: "AIzaSyB0uycI169UF28ZDvfxxkAx_3M9GHna2VU",
+        authDomain: "local-food-stop.firebaseapp.com",
+        databaseURL: "https://local-food-stop-default-rtdb.firebaseio.com",
+        projectId: "local-food-stop",
+        storageBucket: "local-food-stop.firebasestorage.app",
+        messagingSenderId: "958081753402",
+        appId: "1:958081753402:web:a24887b9d050c04c377003",
+      };
+      const fbApp = initializeApp(fbConfig);
+      const auth  = getAuth(fbApp);
+      const db    = getFirestore(fbApp);
+
+      /* Share references globally so the inline script can call placeOrder */
+      window.__db  = db;
+      window.__col = collection;
+      window.__add = addDoc;
+      window.__ts  = serverTimestamp;
+      window.__user = null;
+      onAuthStateChanged(auth, u => { window.__user = u || null; });
+
+      /* ══════════════════════════════════════════════════════════════════════
+         CART HELPERS
+         Reads from localStorage. Tries multiple keys in case cart.js
+         uses a different name on your site.
+      ══════════════════════════════════════════════════════════════════════ */
+      const CART_KEYS = ["localFoodStopCart","cart","lfsCart"];
+      window.getCart = function() {
+        for (const k of CART_KEYS) {
+          try { const v = localStorage.getItem(k); if (v) return JSON.parse(v); } catch {}
+        }
+        return [];
+      };
+      window.clearCart = function() { CART_KEYS.forEach(k => localStorage.removeItem(k)); };
+
+      /* ══════════════════════════════════════════════════════════════════════
+         DELIVERY FEE
+      ══════════════════════════════════════════════════════════════════════ */
+      const FEE = 300;
+
+      /* ══════════════════════════════════════════════════════════════════════
+         RENDER SUMMARY
+      ══════════════════════════════════════════════════════════════════════ */
+      function renderSummary() {
+        const cart = window.getCart();
+        const box  = document.getElementById("cart-summary");
+        if (!cart.length) {
+          box.innerHTML = `<p style="color:var(--muted);font-size:.88rem">Cart is empty. <a href="menu.html" style="color:var(--primary);font-weight:600">Browse menu →</a></p>`;
+          document.getElementById("s-sub").textContent = "KSh 0";
+          document.getElementById("s-tot").textContent = "KSh " + FEE;
+          document.getElementById("pay-total-display").textContent = FEE;
+          return;
+        }
+        const sub   = cart.reduce((s,i) => s + (i.price||0)*(i.quantity||1), 0);
+        const total = sub + FEE;
+        box.innerHTML = cart.map(i =>
+          `<div style="display:flex;justify-content:space-between;align-items:start;gap:.5rem;padding:.5rem 0;border-bottom:1px dashed var(--border)">
+            <span style="font-size:.85rem;color:var(--text);font-weight:500">${i.name||"Item"} <span style="color:var(--muted);font-weight:400">×${i.quantity||1}</span></span>
+            <span style="font-weight:700;font-size:.85rem;color:var(--primary);white-space:nowrap">KSh ${((i.price||0)*(i.quantity||1)).toLocaleString()}</span>
+          </div>`
+        ).join("");
+        document.getElementById("s-sub").textContent = "KSh " + sub.toLocaleString();
+        document.getElementById("s-tot").textContent = "KSh " + total.toLocaleString();
+        document.getElementById("pay-total-display").textContent = total.toLocaleString();
+
+        /* update nav badge */
+        const badge = document.getElementById("cart-count");
+        if (badge) badge.textContent = cart.reduce((s,i)=>s+(i.quantity||1),0);
+      }
+      renderSummary();
+
+      /* ══════════════════════════════════════════════════════════════════════
+         STEP NAVIGATION
+      ══════════════════════════════════════════════════════════════════════ */
+      let curStep = 1;
+      const icons = ["fa-user","fa-truck","fa-credit-card"];
+
+      function goStep(n) {
+        [1,2,3].forEach(i => {
+          document.getElementById("step"+i)?.classList.add("hidden");
+        });
+        document.getElementById("step-done")?.classList.add("hidden");
+        if (n === "done") {
+          document.getElementById("step-done").classList.remove("hidden");
+        } else {
+          document.getElementById("step"+n).classList.remove("hidden");
+          curStep = n;
+        }
+        /* Update step rail */
+        [1,2,3].forEach(i => {
+          const dot = document.getElementById("sd"+i);
+          const lbl = dot.nextElementSibling;
+          dot.className = "step-dot";
+          lbl.className = "step-lbl";
+          if (i < (n === "done" ? 4 : n)) {
+            dot.classList.add("done");
+            dot.innerHTML = `<i class="fa-solid fa-check"></i>`;
+            lbl.classList.add("done");
+          } else if (i === n) {
+            dot.classList.add("active");
+            dot.innerHTML = `<i class="fa-solid ${icons[i-1]}"></i>`;
+            lbl.classList.add("active");
+          } else {
+            dot.innerHTML = `<i class="fa-solid ${icons[i-1]}"></i>`;
+          }
+        });
+      }
+
+      /* ══════════════════════════════════════════════════════════════════════
+         VALIDATION
+      ══════════════════════════════════════════════════════════════════════ */
+      function fval(id) { return (document.getElementById(id)?.value||"").trim(); }
+
+      function setErr(fid, eid, bad) {
+        document.getElementById(fid)?.classList.toggle("error", bad);
+        document.getElementById(eid)?.classList.toggle("hidden", !bad);
+        return !bad;
+      }
+
+      function v1() {
+        const n = setErr("f-name",  "e-name",  fval("f-name").length  < 2);
+        const e = setErr("f-email", "e-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fval("f-email")));
+        const p = setErr("f-phone", "e-phone", fval("f-phone").replace(/\D/g,"").length < 9);
+        return n && e && p;
+      }
+      function v2() {
+        const s = setErr("f-street","e-street", fval("f-street").length < 3);
+        const c = setErr("f-city",  "e-city",   fval("f-city").length  < 2);
+        return s && c;
+      }
+
+      /* ══════════════════════════════════════════════════════════════════════
+         BUTTON WIRING
+      ══════════════════════════════════════════════════════════════════════ */
+      document.getElementById("btn-next1").addEventListener("click", ()=>{ if(v1()) goStep(2); });
+      document.getElementById("btn-back2").addEventListener("click", ()=> goStep(1));
+      document.getElementById("btn-next2").addEventListener("click", ()=>{ if(v2()) goStep(3); });
+      document.getElementById("btn-back3").addEventListener("click", ()=> goStep(2));
+      document.getElementById("btn-place").addEventListener("click", placeOrder);
+
+      /* ══════════════════════════════════════════════════════════════════════
+         PAYMENT OPTION SELECTION
+      ══════════════════════════════════════════════════════════════════════ */
+      document.querySelectorAll(".pay-opt input").forEach(radio => {
+        radio.addEventListener("change", () => {
+          document.querySelectorAll(".pay-opt").forEach(o=>o.classList.remove("selected"));
+          radio.closest(".pay-opt").classList.add("selected");
+          /* M-Pesa code field visibility */
+          const wrap = document.getElementById("mpesa-wrap");
+          if (wrap) wrap.style.display = radio.value === "mpesa" ? "block" : "none";
+        });
+      });
+
+      /* ══════════════════════════════════════════════════════════════════════
+         PLACE ORDER
+         Saves a Firestore document whose structure exactly matches what
+         the admin dashboard expects:
+           o.customer.fullName       → name chip
+           o.customer.phone          → phone chip
+           o.customer.paymentMethod  → payment chip
+           o.items[]                 → dish counts
+           o.pricing.total           → revenue metrics
+         ─────────────────────────────────────────────────────────────────
+         All fields that could be null are preserved so the admin can
+         distinguish "not provided" from "missing field".
+      ══════════════════════════════════════════════════════════════════════ */
+      async function placeOrder() {
+        if (!v1() || !v2()) { showToast("Please complete all required fields.","error"); return; }
+
+        const cart = window.getCart();
+        if (!cart.length) { showToast("Your cart is empty — add items first.","error"); return; }
+
+        /* Disable button */
+        const btn = document.getElementById("btn-place");
+        btn.disabled = true;
+        document.getElementById("place-lbl").classList.add("hidden");
+        document.getElementById("place-spin").classList.remove("hidden");
+
+        const payMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || "cashOnDelivery";
+        const subtotal  = cart.reduce((s,i)=>s+(i.price||0)*(i.quantity||1), 0);
+        const total     = subtotal + FEE;
+
+        /* ── Firestore document — every field named to match admin reads ── */
+        const orderDoc = {
+          /* CUSTOMER MAP — admin reads o.customer.* for name/phone/payment */
+          customer: {
+            fullName:      fval("f-name")   || null,
+            email:         fval("f-email")  || null,
+            phone:         fval("f-phone")  || null,
+            paymentMethod: payMethod,                    /* "mpesa" | "cashOnDelivery" | "creditCard" */
+            mpesaCode:     fval("f-mpesa")  || null,     /* M-Pesa confirmation code */
+            deliveryTime:  fval("f-time")   || "ASAP",
+            address: {
+              street:     fval("f-street") || null,
+              city:       fval("f-city")   || null,
+              postalCode: fval("f-postal") || null,
+              notes:      fval("f-notes")  || "",
+            },
+          },
+
+          /* ITEMS — admin uses these for dish popularity & order details */
+          items: cart.map(i=>({
+            id:       i.id       || null,
+            name:     i.name     || "Item",
+            category: i.category || "Other",
+            price:    Number(i.price)    || 0,
+            quantity: Number(i.quantity) || 1,
+            subtotal: (Number(i.price)||0) * (Number(i.quantity)||1),
+          })),
+
+          /* PRICING — admin reads o.pricing.total for revenue */
+          pricing: {
+            subtotal:    subtotal,
+            deliveryFee: FEE,
+            total:       total,
+            currency:    "KES",
+          },
+
+          status:    "pending",
+          createdAt: window.__ts(),
+
+          /* AUTH — present when user is signed in */
+          userId:    window.__user?.uid   || null,
+          userEmail: window.__user?.email || fval("f-email") || null,
+        };
+
+        try {
+          const ref = await window.__add(window.__col(window.__db,"orders"), orderDoc);
+          const code = "#" + ref.id.slice(-6).toUpperCase();
+
+          window.clearCart();
+          document.getElementById("order-ref").textContent = code;
+          goStep("done");
+          showToast(`Order ${code} placed! 🎉`, "success");
+
+        } catch(err) {
+          console.error(err);
+          showToast("Failed: " + err.message, "error");
+          btn.disabled = false;
+          document.getElementById("place-lbl").classList.remove("hidden");
+          document.getElementById("place-spin").classList.add("hidden");
+        }
+      }
+
+      /* ══════════════════════════════════════════════════════════════════════
+         COUPON (UI stub — wire to your promo logic)
+      ══════════════════════════════════════════════════════════════════════ */
+      window.applyCoupon = function() {
+        const code = fval("f-coupon");
+        if (!code) { showToast("Enter a coupon code first.","error"); return; }
+        showToast(`Coupon "${code}" not recognised.`,"error");
+      };
+
+      /* ══════════════════════════════════════════════════════════════════════
+         TOAST
+      ══════════════════════════════════════════════════════════════════════ */
+      window.showToast = function(msg, type="success", dur=4500) {
+        const c = document.getElementById("toasts");
+        const t = document.createElement("div");
+        t.className = "t " + type;
+        t.innerHTML = `<i class="fa-solid ${type==="success"?"fa-circle-check":"fa-circle-xmark"}"></i><span>${msg}</span>`;
+        c.appendChild(t);
+        setTimeout(()=>{
+          t.style.opacity="0"; t.style.transform="translateY(8px)"; t.style.transition=".3s";
+          setTimeout(()=>t.remove(),300);
+        }, dur);
+      };
+
+    </script>
+
+    <!-- AOS + nav scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({duration:750,easing:"ease-out-cubic",once:true,offset:40});
+
+      /* Mobile menu */
+      document.getElementById("menu-btn").addEventListener("click",()=>{
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      });
+
+      /* Responsive grid: single col on mobile, 3-col on desktop */
+      function updateGrid() {
+        const g = document.getElementById("checkout-grid");
+        if (window.innerWidth >= 1024) {
+          g.style.gridTemplateColumns = "2fr 1fr";
+        } else {
+          g.style.gridTemplateColumns = "1fr";
+        }
+      }
+      updateGrid();
+      window.addEventListener("resize", updateGrid);
+    </script>
+
+    <!-- Your existing cart.js — keeps badge count in sync -->
+    <script src="js/cart.js" defer></script>
+  </body>
+</html>

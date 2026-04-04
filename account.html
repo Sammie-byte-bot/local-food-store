@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Manage your Local Food Stop account, view orders, update profile."
+    />
+    <title>Account — Local Food Stop - Authentic Kenyan Flavors</title>
+    <link rel="icon" href="https://fav.farm/✨" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#166534",
+              secondary: "#92400E",
+              accent: "#D1FAE5",
+              surface: "#ECFDF5",
+            },
+            fontFamily: {
+              heading: ["Playfair Display", "serif"],
+              body: ["DM Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --primary: #166534;
+        --secondary: #92400e;
+        --accent: #d1fae5;
+        --bg: #fafff7;
+        --surface: #ecfdf5;
+        --text: #14532d;
+        --muted: #6b7280;
+        --border: #bbf7d0;
+        --nav-bg: rgba(250, 255, 247, 0.92);
+        --hero-overlay: rgba(5, 25, 15, 0.52);
+      }
+      /* Same CSS as checkout.html */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+        min-height: 100vh;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Playfair Display", serif;
+        line-height: 1.18;
+        letter-spacing: -0.025em;
+        color: var(--text);
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .surface-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        font-weight: 700;
+        padding: 0.8rem 2.2rem;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px
+          color-mix(in srgb, var(--primary) 30%, transparent);
+        display: inline-block;
+        cursor: pointer;
+        border: none;
+        text-decoration: none;
+        font-family: "DM Sans", sans-serif;
+      }
+      .btn-primary:hover {
+        background: color-mix(in srgb, var(--primary) 85%, black);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 32px
+          color-mix(in srgb, var(--primary) 40%, transparent);
+      }
+      .btn-outline,
+      .btn-secondary {
+        background: transparent;
+        color: var(--primary);
+        border: 2px solid var(--primary);
+        padding: 0.8rem 2.2rem;
+        border-radius: 9999px;
+        transition: all 0.3s;
+        display: inline-block;
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .btn-outline:hover,
+      .btn-secondary:hover {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-danger {
+        background: #dc2626;
+        color: #fff;
+        font-weight: 700;
+        padding: 0.8rem 2.2rem;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+        display: inline-block;
+        cursor: pointer;
+        border: none;
+        text-decoration: none;
+      }
+      .btn-danger:hover {
+        background: #b91c1c;
+        transform: translateY(-2px);
+      }
+      .card-hover {
+        transition:
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.35s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.12);
+      }
+      /* Toast styles */
+      #toast-container {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 10000;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .toast {
+        padding: 1rem 1.5rem;
+        border-radius: 0.875rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        min-width: 280px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        animation: slideUp 0.3s ease;
+      }
+      .toast-success {
+        border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+        background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+      }
+      .toast-error {
+        border-color: #e63946;
+        background: #fff1f2;
+        color: #e63946;
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      /* Profile avatar */
+      .avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid var(--border);
+      }
+      .order-status-pending {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .order-status-delivered {
+        background: #d1fae5;
+        color: #166534;
+      }
+      .order-status-cancelled {
+        background: #fee2e2;
+        color: #dc2626;
+      }
+      @media (max-width: 768px) {
+        .section {
+          padding: 3.5rem 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="toast-container"></div>
+
+    <!-- Same nav as checkout.html -->
+    <nav
+      class="bg-surface sticky top-0 z-50 shadow-md py-4 font-body"
+      style="color: var(--text); background-color: var(--surface)"
+    >
+      <div class="container mx-auto px-4 flex justify-between items-center">
+        <a
+          href="index.html"
+          class="flex items-center space-x-2 text-2xl font-bold font-heading"
+          style="color: var(--primary)"
+        >
+          <i class="fa-solid fa-utensils"></i>
+          <span>Local Food Stop</span>
+        </a>
+        <div class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+          <a
+            href="index.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Home</a
+          >
+          <a
+            href="menu.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Our Menu</a
+          >
+          <a
+            href="about.html"
+            class="text-primary font-semibold transition-colors duration-300"
+            style="color: var(--primary)"
+            >About Us</a
+          >
+          <a
+            href="contact.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Contact Us</a
+          >
+
+          <div
+            id="user-greeting"
+            class="hidden cursor-pointer hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+          >
+            <i class="fa-solid fa-user-circle text-xl mr-2"></i>
+            Hello, Guest
+          </div>
+          <div
+            id="user-dropdown"
+            class="absolute top-full right-0 mt-2 bg-surface shadow-lg rounded-lg py-1 min-w-[160px] hidden border border-border z-50"
+            style="
+              background-color: var(--surface);
+              border-color: var(--border);
+            "
+          ></div>
+          <a
+            href="cart.html"
+            class="relative hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+          >
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span
+              class="absolute -top-2 -right-2 bg-accent text-primary text-xs rounded-full h-4 w-4 flex items-center justify-center"
+              style="background-color: var(--accent); color: var(--primary)"
+              >0</span
+            >
+          </a>
+          <a
+            href="wishlist.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+          >
+            <i class="fa-solid fa-heart"></i>
+          </a>
+        </div>
+        <button
+          id="menu-btn"
+          class="md:hidden text-2xl"
+          aria-label="Toggle mobile menu"
+          style="color: var(--text)"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-surface absolute top-full left-0 w-full shadow-lg pb-4"
+        style="background-color: var(--surface)"
+      >
+        <div class="flex flex-col items-center space-y-4 pt-4">
+          <a
+            href="index.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Home</a
+          >
+          <a
+            href="menu.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Our Menu</a
+          >
+          <a
+            href="about.html"
+            class="text-primary font-semibold transition-colors duration-300"
+            style="color: var(--primary)"
+            >About Us</a
+          >
+          <a
+            href="contact.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Contact Us</a
+          >
+          <a
+            href="login.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Login</a
+          >
+          <a
+            href="cart.html"
+            class="relative hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+          >
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span
+              class="absolute -top-2 -right-2 bg-accent text-primary text-xs rounded-full h-4 w-4 flex items-center justify-center"
+              style="background-color: var(--accent); color: var(--primary)"
+              >0</span
+            >
+          </a>
+          <a
+            href="wishlist.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+          >
+            <i class="fa-solid fa-heart"></i>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="text-[#14532D] bg-[#FAFFF7]">
+      <!-- Hero -->
+      <section
+        class="hero-section relative overflow-hidden flex items-center justify-center"
+        style="min-height: 40vh; max-height: 500px"
+      >
+        <img
+          class="hero-bg-img"
+          src="https://source.unsplash.com/1920x1080/?profile,user,account&sig=2"
+          alt="Account Dashboard"
+          loading="eager"
+        />
+        <div
+          class="hero-overlay absolute top-0 left-0 w-full h-full bg-black bg-opacity-60"
+        ></div>
+        <div
+          class="hero-content container relative z-10 text-center"
+          style="color: #fff"
+        >
+          <h1
+            class="font-['Playfair_Display'] text-4xl md:text-5xl lg:text-6xl font-bold mb-4"
+            data-aos="fade-up"
+          >
+            Your Account
+          </h1>
+          <p
+            class="font-['DM_Sans'] text-lg md:text-xl max-w-2xl mx-auto"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            Manage your profile, track orders, and stay updated with your Local
+            Food Stop experience.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Profile Section -->
+            <div class="lg:col-span-1 space-y-6">
+              <div class="surface-card p-8 card-hover">
+                <h2 class="section-title mb-2" style="font-size: 1.75rem">
+                  Profile
+                </h2>
+                <div class="text-center mb-8">
+                  <div
+                    class="avatar mx-auto mb-4"
+                    id="profile-pic"
+                    style="
+                      background: var(--border);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-size: 2rem;
+                      color: var(--muted);
+                    "
+                  >
+                    <i class="fa-solid fa-user"></i>
+                  </div>
+                  <h3
+                    id="profile-name"
+                    class="text-2xl font-bold text-[#166534] mb-1"
+                  >
+                    Loading...
+                  </h3>
+                  <p id="profile-email" class="text-[#14532D] opacity-80">
+                    Loading...
+                  </p>
+                </div>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-[#14532D] mb-2"
+                      >Phone Number</label
+                    >
+                    <input
+                      type="tel"
+                      id="profile-phone"
+                      class="w-full"
+                      placeholder="Update phone"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-[#14532D] mb-2"
+                      >Address</label
+                    >
+                    <textarea
+                      id="profile-address"
+                      rows="3"
+                      class="w-full"
+                      placeholder="Update address"
+                    ></textarea>
+                  </div>
+                  <button id="update-profile" class="btn-primary w-full">
+                    <i class="fa-solid fa-save mr-2"></i>Update Profile
+                  </button>
+                </div>
+              </div>
+              <button id="logout-btn-main" class="btn-danger w-full py-3">
+                <i class="fa-solid fa-right-from-bracket mr-2"></i>Logout
+              </button>
+            </div>
+
+            <!-- Orders Section -->
+            <div class="lg:col-span-2">
+              <div class="surface-card p-8 card-hover">
+                <div class="flex justify-between items-center mb-8">
+                  <h2 class="section-title mb-0" style="font-size: 1.75rem">
+                    Your Orders
+                  </h2>
+                  <div class="text-sm text-[#166534] font-semibold">
+                    <span id="orders-count">0</span> Orders
+                  </div>
+                </div>
+                <div
+                  id="orders-list"
+                  class="space-y-4 max-h-[600px] overflow-y-auto"
+                >
+                  <div class="text-center py-12 text-gray-500">
+                    <i
+                      class="fa-solid fa-clipboard-list text-4xl mb-4 opacity-50"
+                    ></i>
+                    <p>Loading orders...</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Core Libraries - Same as checkout.html -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+
+    <!-- Firebase & App Scripts -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signOut,
+        updateProfile,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+      import {
+        getFirestore,
+        doc,
+        getDoc,
+        setDoc,
+        collection,
+        query,
+        where,
+        orderBy,
+        getDocs,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+      import { firebaseConfig } from "./js/firebase-config.js";
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      // Global toast function
+      window.showToast = (msg, type = "info", dur = 4000) => {
+        const container = document.getElementById("toast-container");
+        const toast = document.createElement("div");
+        toast.className = `toast toast-${type}`;
+        toast.innerHTML = `<i class="fa-solid ${type === "success" ? "fa-circle-check" : type === "error" ? "fa-circle-xmark" : "fa-circle-info"}" style="margin-right: .5rem;"></i>${msg}`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(8px)";
+          toast.style.transition = ".3s";
+          setTimeout(() => toast.remove(), 300);
+        }, dur);
+      };
+
+      let userOrders = [];
+      let userDoc = null;
+
+      // Auth state observer
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          document.getElementById("login-btn").classList.add("hidden");
+          document.getElementById("logout-btn").classList.remove("hidden");
+          document.getElementById("logout-btn-main").classList.remove("hidden");
+
+          // Load profile
+          await loadProfile(user);
+
+          // Load orders
+          await loadOrders(user.uid);
+
+          // Update cart counts
+          updateCartCounts();
+        } else {
+          window.showToast("Please log in to view your account", "error");
+          window.location.href = "login.html";
+        }
+      });
+
+      async function loadProfile(user) {
+        try {
+          // Get user doc
+          const userRef = doc(db, "users", user.uid);
+          userDoc = await getDoc(userRef);
+
+          document.getElementById("profile-name").textContent =
+            user.displayName || user.email.split("@")[0];
+          document.getElementById("profile-email").textContent = user.email;
+
+          if (userDoc.exists()) {
+            const data = userDoc.data();
+            document.getElementById("profile-phone").value = data.phone || "";
+            document.getElementById("profile-address").value =
+              data.address || "";
+          }
+
+          // Profile pic
+          if (user.photoURL) {
+            document.getElementById("profile-pic").src = user.photoURL;
+            document.getElementById("profile-pic").style.background = "none";
+          }
+        } catch (error) {
+          console.error("Profile load error:", error);
+          window.showToast("Error loading profile", "error");
+        }
+      }
+
+      async function loadOrders(userId) {
+        try {
+          const ordersQuery = query(
+            collection(db, "orders"),
+            where("userId", "==", userId),
+            orderBy("createdAt", "desc"),
+          );
+          const snapshot = await getDocs(ordersQuery);
+          userOrders = snapshot.docs.map((doc) => ({
+            id: doc.id,
+            ...doc.data(),
+          }));
+
+          document.getElementById("orders-count").textContent =
+            userOrders.length;
+
+          displayOrders();
+        } catch (error) {
+          console.error("Orders load error:", error);
+          window.showToast("Error loading orders", "error");
+        }
+      }
+
+      function displayOrders() {
+        const container = document.getElementById("orders-list");
+        if (userOrders.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-12 text-gray-500">
+              <i class="fa-solid fa-shopping-bag text-4xl mb-4 opacity-50"></i>
+              <p>No orders yet. Your first order is waiting!</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = userOrders
+          .map(
+            (order) => `
+          <div class="surface-card p-6 border-l-4 border-l-primary">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <h4 class="font-bold text-lg text-[#166534]">#${order.id.slice(-6).toUpperCase()}</h4>
+                <span class="inline-block px-3 py-1 rounded-full text-sm font-semibold badge order-status-${order.status}">
+                  ${order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                </span>
+              </div>
+              <div class="text-right">
+                <div class="text-2xl font-bold text-[#166534]">KSh ${order.pricing.total.toLocaleString()}</div>
+                <div class="text-sm opacity-75">${new Date(order.createdAt?.toDate()).toLocaleDateString()}</div>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4 text-sm">
+              <div>
+                <strong>Items (${order.items.length}):</strong>
+                ${order.items.map((item) => `${item.name} ×${item.quantity}`).join(", ")}
+              </div>
+              <div>
+                <strong>Delivery:</strong> ${order.customer.address.city}
+              </div>
+              <div>
+                <strong>Phone:</strong> ${order.customer.phone}
+              </div>
+              <div>
+                <strong>Payment:</strong> ${order.customer.paymentMethod.replace(/([A-Z])/g, " $1").replace(/^./, (str) => str.toUpperCase())}
+              </div>
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      // Update profile
+      document
+        .getElementById("update-profile")
+        .addEventListener("click", async () => {
+          const phone = document.getElementById("profile-phone").value;
+          const address = document.getElementById("profile-address").value;
+
+          try {
+            // Update auth profile
+            await updateProfile(auth.currentUser, {
+              displayName: document.getElementById("profile-name").textContent,
+            });
+
+            // Update Firestore user doc
+            await setDoc(
+              doc(db, "users", auth.currentUser.uid),
+              {
+                phone,
+                address,
+                updatedAt: serverTimestamp(),
+              },
+              { merge: true },
+            );
+
+            window.showToast("Profile updated successfully!", "success");
+          } catch (error) {
+            console.error("Profile update error:", error);
+            window.showToast("Error updating profile", "error");
+          }
+        });
+
+      // Logout
+      function handleLogout() {
+        signOut(auth)
+          .then(() => {
+            window.showToast("Logged out successfully!", "success");
+            window.location.href = "index.html";
+          })
+          .catch((error) => {
+            console.error("Logout error:", error);
+            window.showToast("Logout failed", "error");
+          });
+      }
+
+      document
+        .getElementById("logout-btn")
+        .addEventListener("click", handleLogout);
+      document
+        .getElementById("logout-btn-main")
+        .addEventListener("click", handleLogout);
+
+      // Cart integration (global functions)
+      function updateCartCounts() {
+        if (typeof getCartCount === "function") {
+          const count = getCartCount();
+          document.getElementById("cart-count").textContent = count;
+          document.getElementById("mobile-cart-count").textContent = count;
+        }
+      }
+    </script>
+
+    <!-- Global utilities (cart count, etc.) -->
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      // AOS, GSAP, toast system (same as checkout)
+      AOS.init({ duration: 750, easing: "ease-out-cubic", once: true });
+
+      // Navbar interactions
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+      }
+
+      // Update cart counts on load
+      if (typeof updateCartCounts === "function") updateCartCounts();
+    </script>
+  </body>
+</html>

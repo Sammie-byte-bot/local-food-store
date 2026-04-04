@@ -1,0 +1,1696 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A comprehensive website for a local food stop, offering authentic Kenyan dishes, easy online ordering, and a seamless delivery experience."
+    />
+    <title>About Us — Local Food Stop - Authentic Kenyan Flavors</title>
+    <link rel="icon" href="https://fav.farm/✨" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#166534",
+              secondary: "#92400E",
+              accent: "#D1FAE5",
+              surface: "#ECFDF5",
+            },
+            fontFamily: {
+              heading: ["Playfair Display", "serif"],
+              body: ["DM Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --primary: #166534;
+        --secondary: #92400e;
+        --accent: #d1fae5;
+        --bg: #fafff7;
+        --surface: #ecfdf5;
+        --text: #14532d;
+        --muted: #6b7280;
+        --border: #bbf7d0;
+        --nav-bg: rgba(250, 255, 247, 0.92);
+        --hero-overlay: rgba(5, 25, 15, 0.52);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+        min-height: 100vh;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Playfair Display", serif;
+        line-height: 1.18;
+        letter-spacing: -0.025em;
+        color: var(--text);
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .surface-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        font-weight: 700;
+        padding: 0.8rem 2.2rem;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px
+          color-mix(in srgb, var(--primary) 30%, transparent);
+        display: inline-block;
+        cursor: pointer;
+        border: none;
+        text-decoration: none;
+        font-family: "DM Sans", sans-serif;
+      }
+      .btn-primary:hover {
+        background: color-mix(in srgb, var(--primary) 85%, black);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 32px
+          color-mix(in srgb, var(--primary) 40%, transparent);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--primary);
+        border: 2px solid var(--primary);
+        padding: 0.8rem 2.2rem;
+        border-radius: 9999px;
+        transition: all 0.3s;
+        display: inline-block;
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .btn-outline:hover {
+        background: var(--primary);
+        color: #fff;
+      }
+      .card-hover {
+        transition:
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.35s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.12);
+      }
+      .hero-section {
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-section .hero-bg-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
+      .hero-section .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: var(--hero-overlay);
+        z-index: 1;
+      }
+      .hero-section .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+      .nav-glass {
+        background: var(--nav-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        transition: all 0.3s;
+      }
+      .nav-link {
+        color: var(--text);
+        font-weight: 500;
+        position: relative;
+        padding: 0.25rem 0;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: width 0.3s ease;
+        border-radius: 2px;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--primary);
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+      .section {
+        padding: 5rem 0;
+      }
+      .section-sm {
+        padding: 3rem 0;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+      .container-wide {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .section-label {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--primary);
+        margin-bottom: 0.75rem;
+        background: color-mix(in srgb, var(--primary) 12%, transparent);
+        padding: 0.3rem 0.9rem;
+        border-radius: 9999px;
+      }
+      .section-title {
+        font-size: clamp(1.75rem, 4vw, 3rem);
+        font-weight: 800;
+        margin-bottom: 1rem;
+      }
+      .section-subtitle {
+        font-size: 1.1rem;
+        color: var(--muted);
+        max-width: 600px;
+        margin: 0 auto 3rem;
+      }
+      .divider {
+        height: 1px;
+        background: var(--border);
+        margin: 0;
+      }
+      .feature-card {
+        padding: 2rem;
+        border-radius: 1.25rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        transition: all 0.35s ease;
+      }
+      .feature-card:hover {
+        border-color: var(--primary);
+        box-shadow: 0 16px 48px
+          color-mix(in srgb, var(--primary) 12%, transparent);
+        transform: translateY(-6px);
+      }
+      .feature-card .icon-wrap {
+        width: 52px;
+        height: 52px;
+        border-radius: 0.75rem;
+        background: color-mix(in srgb, var(--primary) 12%, transparent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.25rem;
+        font-size: 1.4rem;
+        color: var(--primary);
+      }
+      .pricing-card {
+        padding: 2.5rem;
+        border-radius: 1.5rem;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        transition: all 0.3s;
+      }
+      .pricing-card.highlighted {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+        box-shadow: 0 20px 60px
+          color-mix(in srgb, var(--primary) 35%, transparent);
+      }
+      .pricing-card.highlighted .price-amount,
+      .pricing-card.highlighted h3,
+      .pricing-card.highlighted .check-item {
+        color: #fff;
+      }
+      .pricing-card:not(.highlighted):hover {
+        border-color: var(--primary);
+        transform: translateY(-6px);
+      }
+      .swiper-pagination-bullet {
+        background: var(--muted);
+        opacity: 0.5;
+        width: 8px;
+        height: 8px;
+      }
+      .swiper-pagination-bullet-active {
+        background: var(--primary);
+        opacity: 1;
+        width: 28px;
+        border-radius: 4px;
+      }
+      .swiper-button-next,
+      .swiper-button-prev {
+        color: var(--primary);
+        width: 44px;
+        height: 44px;
+        background: var(--surface);
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      }
+      .swiper-button-next::after,
+      .swiper-button-prev::after {
+        font-size: 14px;
+        font-weight: 800;
+      }
+      input,
+      textarea,
+      select {
+        background: var(--bg);
+        border: 1.5px solid var(--border);
+        color: var(--text);
+        border-radius: 0.75rem;
+        padding: 0.9rem 1.1rem;
+        width: 100%;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        outline: none;
+        font-family: "DM Sans", sans-serif;
+      }
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px
+          color-mix(in srgb, var(--primary) 15%, transparent);
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: var(--muted);
+      }
+      #toast-container {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 10000;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .toast {
+        padding: 1rem 1.5rem;
+        border-radius: 0.875rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        min-width: 280px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        animation: slideUp 0.3s ease;
+      }
+      .toast-success {
+        border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+        background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+      }
+      .toast-error {
+        border-color: #e63946;
+        background: #fff1f2;
+        color: #e63946;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.2rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        background: color-mix(in srgb, var(--accent) 25%, transparent);
+        color: var(--secondary);
+      }
+      .footer-social a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        transition: all 0.25s;
+        text-decoration: none;
+      }
+      .footer-social a:hover {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+      .footer-link {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.92rem;
+        transition: color 0.2s;
+        display: block;
+        padding: 0.2rem 0;
+      }
+      .footer-link:hover {
+        color: var(--primary);
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+      .float-anim {
+        animation: float 4s ease-in-out infinite;
+      }
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary);
+      }
+      #mobile-menu {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      #mobile-menu a {
+        display: block;
+        padding: 0.75rem 1.5rem;
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 500;
+        border-bottom: 1px solid var(--border);
+      }
+      #mobile-menu a:hover {
+        color: var(--primary);
+        background: color-mix(in srgb, var(--primary) 5%, transparent);
+      }
+      @media (max-width: 768px) {
+        .section {
+          padding: 3.5rem 0;
+        }
+        .section-title {
+          font-size: 1.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="toast-container"></div>
+
+    <nav
+      class="bg-surface sticky top-0 z-50 shadow-md py-4 font-body"
+      style="color: var(--text); background-color: var(--surface)"
+    >
+      <div class="container mx-auto px-4 flex justify-between items-center">
+        <a
+          href="index.html"
+          class="flex items-center space-x-2 text-2xl font-bold font-heading"
+          style="color: var(--primary)"
+        >
+          <i class="fa-solid fa-utensils"></i>
+          <span>Local Food Stop</span>
+        </a>
+        <div class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+          <a
+            href="index.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Home</a
+          >
+          <a
+            href="menu.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Our Menu</a
+          >
+          <a
+            href="about.html"
+            class="text-primary font-semibold transition-colors duration-300"
+            style="color: var(--primary)"
+            >About Us</a
+          >
+          <a
+            href="contact.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Contact Us</a
+          >
+
+          <div
+            id="user-greeting"
+            class="hidden cursor-pointer hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+          >
+            <i class="fa-solid fa-user-circle text-xl mr-2"></i>
+            Hello, Guest
+          </div>
+          <div
+            id="user-dropdown"
+            class="absolute top-full right-0 mt-2 bg-surface shadow-lg rounded-lg py-1 min-w-[160px] hidden border border-border z-50"
+            style="
+              background-color: var(--surface);
+              border-color: var(--border);
+            "
+          ></div>
+          <a
+            href="cart.html"
+            class="relative hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+          >
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span
+              class="absolute -top-2 -right-2 bg-accent text-primary text-xs rounded-full h-4 w-4 flex items-center justify-center"
+              style="background-color: var(--accent); color: var(--primary)"
+              >0</span
+            >
+          </a>
+          <a
+            href="wishlist.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+          >
+            <i class="fa-solid fa-heart"></i>
+          </a>
+        </div>
+        <button
+          id="menu-btn"
+          class="md:hidden text-2xl"
+          aria-label="Toggle mobile menu"
+          style="color: var(--text)"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-surface absolute top-full left-0 w-full shadow-lg pb-4"
+        style="background-color: var(--surface)"
+      >
+        <div class="flex flex-col items-center space-y-4 pt-4">
+          <a
+            href="index.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Home</a
+          >
+          <a
+            href="menu.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Our Menu</a
+          >
+          <a
+            href="about.html"
+            class="text-primary font-semibold transition-colors duration-300"
+            style="color: var(--primary)"
+            >About Us</a
+          >
+          <a
+            href="contact.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Contact Us</a
+          >
+          <a
+            href="login.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+            >Login</a
+          >
+          <a
+            href="cart.html"
+            class="relative hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+          >
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span
+              class="absolute -top-2 -right-2 bg-accent text-primary text-xs rounded-full h-4 w-4 flex items-center justify-center"
+              style="background-color: var(--accent); color: var(--primary)"
+              >0</span
+            >
+          </a>
+          <a
+            href="wishlist.html"
+            class="hover:text-primary transition-colors duration-300"
+            style="color: var(--text)"
+          >
+            <i class="fa-solid fa-heart"></i>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main style="background-color: var(--bg); color: var(--text)">
+      <!-- Hero Section -->
+      <section
+        class="hero-section relative overflow-hidden"
+        style="min-height: 100vh; display: flex; align-items: center"
+      >
+        <img
+          class="hero-bg-img absolute inset-0 w-full h-full object-cover"
+          src="https://source.unsplash.com/1920x1080/?food,restaurant,cuisine,gourmet,cooking&sig=1"
+          alt="Delicious Kenyan meal spread"
+          loading="eager"
+        />
+        <div class="hero-overlay absolute inset-0 bg-black opacity-60"></div>
+        <div
+          class="hero-content container mx-auto px-4 relative z-10 text-center"
+          style="color: #fff"
+        >
+          <h1
+            class="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading mb-4 leading-tight"
+            data-aos="fade-up"
+          >
+            Savor the Story of Local Food Stop
+          </h1>
+          <p
+            class="text-lg sm:text-xl lg:text-2xl mb-8 max-w-3xl mx-auto font-body"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            Discover our journey, our passion for authentic Kenyan cuisine, and
+            our commitment to bringing heartwarming flavors to your table.
+          </p>
+          <div
+            class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <a
+              href="menu.html"
+              class="btn-primary py-3 px-8 text-lg font-semibold rounded-full shadow-lg"
+              style="background-color: var(--primary); color: #fff"
+            >
+              Explore Our Menu
+            </a>
+            <a
+              href="contact.html"
+              class="btn-outline py-3 px-8 text-lg font-semibold rounded-full border-2 transition-all duration-300 hover:bg-white hover:text-primary"
+              style="border-color: #fff; color: #fff"
+            >
+              Contact Our Team
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Company Story Section -->
+      <section
+        class="section py-16 lg:py-24"
+        style="background-color: var(--bg)"
+      >
+        <div
+          class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+        >
+          <div class="order-2 lg:order-1" data-aos="fade-right">
+            <p
+              class="section-label text-center lg:text-left mb-2 uppercase tracking-wide text-sm font-semibold"
+              style="color: var(--primary)"
+            >
+              Our Roots
+            </p>
+            <h2
+              class="section-title text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-center lg:text-left mb-6"
+              style="color: var(--text)"
+            >
+              The Journey of Authentic Kenyan Flavors
+            </h2>
+            <p
+              class="mb-6 leading-relaxed font-body text-lg"
+              style="color: var(--text)"
+            >
+              At Local Food Stop, we're passionate about bringing the rich
+              culinary heritage of Kenya to your table. Our journey began with a
+              desire to share authentic, home-style recipes, prepared with the
+              freshest local produce and spices. We believe in food that not
+              only satisfies your hunger but also tells a story of culture,
+              community, and heartwarming tradition.
+            </p>
+            <p
+              class="leading-relaxed font-body text-lg"
+              style="color: var(--text)"
+            >
+              From the bustling markets where we select our ingredients to the
+              careful hands that prepare each meal, every step is a testament to
+              our dedication. We've grown from a humble idea into a beloved
+              local spot, cherished for our commitment to quality, flavor, and
+              the vibrant spirit of Kenya.
+            </p>
+            <div
+              class="mt-8 flex justify-center lg:justify-start"
+              data-aos="fade-up"
+              data-aos-delay="300"
+            >
+              <a
+                href="menu.html"
+                class="btn-primary py-3 px-8 text-lg font-semibold rounded-full shadow-lg"
+                style="background-color: var(--primary); color: #fff"
+              >
+                See Our Story in Flavors
+              </a>
+            </div>
+          </div>
+          <div
+            class="order-1 lg:order-2 flex justify-center"
+            data-aos="fade-left"
+          >
+            <img
+              src="https://source.unsplash.com/900x700/?food,restaurant,cuisine,gourmet,cooking&sig=6"
+              alt="A chef preparing a traditional Kenyan dish"
+              class="rounded-lg shadow-xl w-full h-full object-cover max-w-lg lg:max-w-none"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Mission & Vision Section -->
+      <section
+        class="section py-16 lg:py-24 bg-surface"
+        style="background-color: var(--surface)"
+      >
+        <div class="container mx-auto px-4 text-center">
+          <p
+            class="section-label mb-2 uppercase tracking-wide text-sm font-semibold"
+            style="color: var(--primary)"
+            data-aos="fade-up"
+          >
+            Our Guiding Principles
+          </p>
+          <h2
+            class="section-title text-3xl sm:text-4xl lg:text-5xl font-bold font-heading mb-12"
+            style="color: var(--text)"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            Our Mission & Vision for Authentic Cuisine
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+            <div
+              class="surface-card p-8 rounded-lg shadow-md card-hover transform transition-transform duration-300"
+              data-aos="fade-up"
+              data-aos-delay="200"
+              style="background-color: var(--bg)"
+            >
+              <div
+                class="text-5xl mb-6 flex justify-center"
+                style="color: var(--primary)"
+              >
+                <i class="fa-solid fa-bullseye"></i>
+              </div>
+              <h3
+                class="text-2xl font-semibold font-heading mb-4"
+                style="color: var(--text)"
+              >
+                Our Mission
+              </h3>
+              <p
+                class="leading-relaxed font-body text-lg"
+                style="color: var(--text)"
+              >
+                To consistently deliver the most authentic and flavorful Kenyan
+                dishes, prepared with passion, using only the freshest local
+                ingredients. We aim to offer a seamless and enjoyable culinary
+                experience, from easy online ordering to reliable doorstep
+                delivery, making the rich tastes of Kenya accessible to
+                everyone.
+              </p>
+            </div>
+            <div
+              class="surface-card p-8 rounded-lg shadow-md card-hover transform transition-transform duration-300"
+              data-aos="fade-up"
+              data-aos-delay="300"
+              style="background-color: var(--bg)"
+            >
+              <div
+                class="text-5xl mb-6 flex justify-center"
+                style="color: var(--primary)"
+              >
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <h3
+                class="text-2xl font-semibold font-heading mb-4"
+                style="color: var(--text)"
+              >
+                Our Vision
+              </h3>
+              <p
+                class="leading-relaxed font-body text-lg"
+                style="color: var(--text)"
+              >
+                To be the leading purveyor of Kenyan cuisine, celebrated for our
+                unwavering commitment to authenticity, quality, and community.
+                We envision a future where Local Food Stop is synonymous with
+                heartwarming meals, cultural connection, and a beloved part of
+                every neighborhood's culinary landscape, expanding our reach
+                while maintaining our core values.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Values Section (Added for richer content) -->
+      <section
+        class="section py-16 lg:py-24"
+        style="background-color: var(--bg)"
+      >
+        <div class="container mx-auto px-4 text-center">
+          <p
+            class="section-label mb-2 uppercase tracking-wide text-sm font-semibold"
+            style="color: var(--primary)"
+            data-aos="fade-up"
+          >
+            What Drives Us
+          </p>
+          <h2
+            class="section-title text-3xl sm:text-4xl lg:text-5xl font-bold font-heading mb-12"
+            style="color: var(--text)"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            Values That Shape Every Dish
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+              class="feature-card p-6 rounded-lg shadow-md card-hover text-center"
+              data-aos="fade-up"
+              data-aos-delay="200"
+              style="background-color: var(--surface)"
+            >
+              <div
+                class="text-4xl mb-4 flex justify-center"
+                style="color: var(--primary)"
+              >
+                <i class="fa-solid fa-seedling"></i>
+              </div>
+              <h3
+                class="text-xl font-semibold font-heading mb-2"
+                style="color: var(--text)"
+              >
+                Freshness & Quality
+              </h3>
+              <p class="font-body" style="color: var(--text)">
+                We commit to sourcing the finest, freshest local ingredients to
+                ensure exceptional taste and nutritional value in every meal.
+              </p>
+            </div>
+            <div
+              class="feature-card p-6 rounded-lg shadow-md card-hover text-center"
+              data-aos="fade-up"
+              data-aos-delay="300"
+              style="background-color: var(--surface)"
+            >
+              <div
+                class="text-4xl mb-4 flex justify-center"
+                style="color: var(--primary)"
+              >
+                <i class="fa-solid fa-hand-holding-heart"></i>
+              </div>
+              <h3
+                class="text-xl font-semibold font-heading mb-2"
+                style="color: var(--text)"
+              >
+                Authenticity
+              </h3>
+              <p class="font-body" style="color: var(--text)">
+                Upholding traditional Kenyan recipes and cooking methods to
+                deliver a genuine taste of cultural heritage.
+              </p>
+            </div>
+            <div
+              class="feature-card p-6 rounded-lg shadow-md card-hover text-center"
+              data-aos="fade-up"
+              data-aos-delay="400"
+              style="background-color: var(--surface)"
+            >
+              <div
+                class="text-4xl mb-4 flex justify-center"
+                style="color: var(--primary)"
+              >
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <h3
+                class="text-xl font-semibold font-heading mb-2"
+                style="color: var(--text)"
+              >
+                Community Spirit
+              </h3>
+              <p class="font-body" style="color: var(--text)">
+                Fostering connections through food, supporting local farmers,
+                and creating a welcoming experience for all.
+              </p>
+            </div>
+            <div
+              class="feature-card p-6 rounded-lg shadow-md card-hover text-center"
+              data-aos="fade-up"
+              data-aos-delay="500"
+              style="background-color: var(--surface)"
+            >
+              <div
+                class="text-4xl mb-4 flex justify-center"
+                style="color: var(--primary)"
+              >
+                <i class="fa-solid fa-tag"></i>
+              </div>
+              <h3
+                class="text-xl font-semibold font-heading mb-2"
+                style="color: var(--text)"
+              >
+                Accessibility
+              </h3>
+              <p class="font-body" style="color: var(--text)">
+                Making delicious, authentic Kenyan cuisine convenient and
+                accessible through efficient online ordering and delivery.
+              </p>
+            </div>
+            <div
+              class="feature-card p-6 rounded-lg shadow-md card-hover text-center"
+              data-aos="fade-up"
+              data-aos-delay="600"
+              style="background-color: var(--surface)"
+            >
+              <div
+                class="text-4xl mb-4 flex justify-center"
+                style="color: var(--primary)"
+              >
+                <i class="fa-solid fa-smile-beam"></i>
+              </div>
+              <h3
+                class="text-xl font-semibold font-heading mb-2"
+                style="color: var(--text)"
+              >
+                Customer Delight
+              </h3>
+              <p class="font-body" style="color: var(--text)">
+                Ensuring every interaction and every meal brings joy and
+                satisfaction to our cherished customers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section - Swiper Carousel -->
+      <section
+        class="section py-16 lg:py-24 bg-accent"
+        style="background-color: var(--accent)"
+      >
+        <div class="container mx-auto px-4 text-center">
+          <p
+            class="section-label mb-2 uppercase tracking-wide text-sm font-semibold"
+            style="color: var(--primary)"
+            data-aos="fade-up"
+          >
+            Hear From Our Community
+          </p>
+          <h2
+            class="section-title text-3xl sm:text-4xl lg:text-5xl font-bold font-heading mb-12"
+            style="color: var(--text)"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            What Our Customers Are Saying
+          </h2>
+
+          <div
+            class="swiper swiper-testimonials overflow-hidden rounded-lg shadow-xl"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="swiper-wrapper">
+              <!-- Testimonial 1 -->
+              <div
+                class="swiper-slide p-6 md:p-10 lg:p-12 surface-card flex flex-col items-center justify-center text-center"
+                style="background-color: var(--bg)"
+              >
+                <img
+                  src="https://source.unsplash.com/200x200/?portrait,person,face,professional,headshot&sig=25"
+                  alt="Aisha Mchana"
+                  class="w-24 h-24 rounded-full object-cover mb-4 border-4 border-primary"
+                  style="border-color: var(--primary)"
+                />
+                <p
+                  class="text-lg italic mb-6 leading-relaxed"
+                  style="color: var(--text)"
+                >
+                  "Local Food Stop brings back so many memories of home! The
+                  Nyama Choma is perfectly grilled, and the Kachumbari is always
+                  fresh. It's truly authentic and absolutely delicious."
+                </p>
+                <h4
+                  class="font-semibold text-xl font-heading"
+                  style="color: var(--primary)"
+                >
+                  Aisha Mchana
+                </h4>
+                <p class="text-sm" style="color: var(--text)">Local Resident</p>
+              </div>
+
+              <!-- Testimonial 2 -->
+              <div
+                class="swiper-slide p-6 md:p-10 lg:p-12 surface-card flex flex-col items-center justify-center text-center"
+                style="background-color: var(--bg)"
+              >
+                <img
+                  src="https://source.unsplash.com/200x200/?portrait,person,face,professional,headshot&sig=26"
+                  alt="David Kimani"
+                  class="w-24 h-24 rounded-full object-cover mb-4 border-4 border-primary"
+                  style="border-color: var(--primary)"
+                />
+                <p
+                  class="text-lg italic mb-6 leading-relaxed"
+                  style="color: var(--text)"
+                >
+                  "We've ordered catering from Local Food Stop multiple times
+                  for office lunches, and it's always a hit. The food is
+                  consistently amazing, and the delivery is always punctual.
+                  Highly recommend!"
+                </p>
+                <h4
+                  class="font-semibold text-xl font-heading"
+                  style="color: var(--primary)"
+                >
+                  David Kimani
+                </h4>
+                <p class="text-sm" style="color: var(--text)">
+                  Office Manager, Tech Solutions Inc.
+                </p>
+              </div>
+
+              <!-- Testimonial 3 -->
+              <div
+                class="swiper-slide p-6 md:p-10 lg:p-12 surface-card flex flex-col items-center justify-center text-center"
+                style="background-color: var(--bg)"
+              >
+                <img
+                  src="https://source.unsplash.com/200x200/?portrait,person,face,professional,headshot&sig=27"
+                  alt="Sarah Omondi"
+                  class="w-24 h-24 rounded-full object-cover mb-4 border-4 border-primary"
+                  style="border-color: var(--primary)"
+                />
+                <p
+                  class="text-lg italic mb-6 leading-relaxed"
+                  style="color: var(--text)"
+                >
+                  "As a food blogger, I'm constantly looking for authentic
+                  flavors, and Local Food Stop exceeded my expectations. Their
+                  Mukimo is a dream, and the service is incredibly friendly. A
+                  must-try for Kenyan food lovers!"
+                </p>
+                <h4
+                  class="font-semibold text-xl font-heading"
+                  style="color: var(--primary)"
+                >
+                  Sarah Omondi
+                </h4>
+                <p class="text-sm" style="color: var(--text)">Food Blogger</p>
+              </div>
+            </div>
+            <!-- Add Pagination -->
+            <div class="swiper-pagination mt-8 relative"></div>
+            <!-- Add Navigation -->
+            <div class="swiper-button-next" style="color: var(--primary)"></div>
+            <div class="swiper-button-prev" style="color: var(--primary)"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to Action Section -->
+      <section
+        class="section py-16 lg:py-24"
+        style="background-color: var(--bg)"
+      >
+        <div class="container mx-auto px-4 text-center" data-aos="fade-up">
+          <p
+            class="section-label mb-2 uppercase tracking-wide text-sm font-semibold"
+            style="color: var(--primary)"
+          >
+            Ready to Experience Kenyan Cuisine?
+          </p>
+          <h2
+            class="section-title text-3xl sm:text-4xl lg:text-5xl font-bold font-heading mb-8"
+            style="color: var(--text)"
+          >
+            Join Our Culinary Family
+          </h2>
+          <p
+            class="mb-10 max-w-2xl mx-auto text-lg leading-relaxed font-body"
+            style="color: var(--text)"
+          >
+            Whether you're looking for a quick, delicious meal or planning a
+            special event, Local Food Stop is here to serve you authentic Kenyan
+            flavors with love and care.
+          </p>
+          <div
+            class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4"
+          >
+            <a
+              href="menu.html"
+              class="btn-primary py-3 px-8 text-lg font-semibold rounded-full shadow-lg"
+              style="background-color: var(--primary); color: #fff"
+            >
+              Order Now
+            </a>
+            <a
+              href="contact.html"
+              class="btn-outline py-3 px-8 text-lg font-semibold rounded-full border-2 transition-all duration-300 hover:bg-primary hover:text-white"
+              style="border-color: var(--primary); color: var(--primary)"
+            >
+              Get in Touch
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Swiper Initialization Script (inline as per rules) -->
+      <script type="module">
+        import Swiper from "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.mjs";
+
+        document.addEventListener("DOMContentLoaded", () => {
+          const testimonialsSwiper = new Swiper(".swiper-testimonials", {
+            loop: true,
+            slidesPerView: 1,
+            spaceBetween: 30,
+            autoplay: {
+              delay: 5000,
+              disableOnInteraction: false,
+            },
+            pagination: {
+              el: ".swiper-pagination",
+              clickable: true,
+            },
+            navigation: {
+              nextEl: ".swiper-button-next",
+              prevEl: ".swiper-button-prev",
+            },
+            breakpoints: {
+              768: {
+                slidesPerView: 1,
+              },
+              1024: {
+                slidesPerView: 1,
+              },
+            },
+          });
+
+          // Mobile menu toggle
+          const menuBtn = document.getElementById("menu-btn");
+          const mobileMenu = document.getElementById("mobile-menu");
+
+          menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+          });
+
+          // AOS initialization (placed here as per instruction, assumes CDN is linked)
+          AOS.init({
+            duration: 800,
+            once: true, // Animations only happen once
+            offset: 50, // Offset (in px) from the top of the screen to trigger animations
+          });
+
+          // GSAP initialization (assuming GSAP CDN is linked)
+          gsap.registerPlugin(ScrollTrigger);
+
+          gsap.from(".hero-content h1", {
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            delay: 0.5,
+            ease: "power3.out",
+          });
+          gsap.from(".hero-content p", {
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            delay: 0.7,
+            ease: "power3.out",
+          });
+          gsap.from(".hero-content .btn-primary", {
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            delay: 0.9,
+            ease: "power3.out",
+          });
+          gsap.from(".hero-content .btn-outline", {
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            delay: 1.1,
+            ease: "power3.out",
+          });
+        });
+      </script>
+    </main>
+    <footer style="background: #ecfdf5; border-top: 1px solid #bbf7d0">
+      <!-- Newsletter Banner -->
+      <div style="background: var(--primary); padding: 3rem 0">
+        <div class="container">
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: space-between;
+              gap: 1.5rem;
+            "
+          >
+            <div>
+              <h3
+                style="
+                  font-size: 1.5rem;
+                  font-weight: 800;
+                  color: #fff;
+                  margin-bottom: 0.35rem;
+                "
+              >
+                Never Miss a Flavorful Update!
+              </h3>
+              <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.95rem">
+                Subscribe for new menu items, special offers, and authentic
+                Kenyan cooking tips.
+              </p>
+            </div>
+            <form
+              onsubmit="
+                event.preventDefault();
+                showToast('You\'re subscribed! 🎉', 'success');
+              "
+              style="display: flex; gap: 0.75rem; flex-wrap: wrap"
+            >
+              <input
+                type="email"
+                placeholder="your@email.com"
+                required
+                style="
+                  background: rgba(255, 255, 255, 0.15);
+                  border: 1.5px solid rgba(255, 255, 255, 0.3);
+                  color: #fff;
+                  border-radius: 9999px;
+                  padding: 0.75rem 1.25rem;
+                  width: 260px;
+                  max-width: 100%;
+                "
+              />
+              <button
+                type="submit"
+                style="
+                  background: #fff;
+                  color: var(--primary);
+                  font-weight: 700;
+                  padding: 0.75rem 1.75rem;
+                  border-radius: 9999px;
+                  border: none;
+                  cursor: pointer;
+                  white-space: nowrap;
+                  transition: opacity 0.2s;
+                "
+                onmouseenter="this.style.opacity = '.88'"
+                onmouseleave="this.style.opacity = '1'"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Footer Body – Horizontal Layout -->
+      <div class="container" style="padding-top: 3.5rem; padding-bottom: 2rem">
+        <div class="footer-main-grid">
+          <!-- Brand Column -->
+          <div class="footer-brand-col">
+            <a
+              href="index.html"
+              style="
+                font-family: &quot;Playfair Display&quot;, serif;
+                font-size: 1.4rem;
+                font-weight: 800;
+                color: var(--primary);
+                text-decoration: none;
+                display: block;
+                margin-bottom: 0.75rem;
+              "
+            >
+              Local Food Stop
+            </a>
+            <p
+              style="
+                color: var(--muted);
+                font-size: 0.93rem;
+                line-height: 1.6;
+                margin-bottom: 1.25rem;
+              "
+            >
+              Savor the True Taste of Kenya, Anytime, Anywhere.
+            </p>
+            <!-- Social Icons -->
+            <div
+              class="footer-social"
+              style="
+                display: flex;
+                gap: 0.6rem;
+                flex-wrap: wrap;
+                margin-bottom: 1.5rem;
+              "
+            >
+              <a href="#" aria-label="Twitter" target="_blank" rel="noopener"
+                ><i class="fa-brands fa-x-twitter"></i
+              ></a>
+              <a href="#" aria-label="Instagram" target="_blank" rel="noopener"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener"
+                ><i class="fa-brands fa-linkedin-in"></i
+              ></a>
+              <a href="#" aria-label="Facebook" target="_blank" rel="noopener"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a href="#" aria-label="YouTube" target="_blank" rel="noopener"
+                ><i class="fa-brands fa-youtube"></i
+              ></a>
+            </div>
+            <!-- Contact Info -->
+            <div style="display: flex; flex-direction: column; gap: 0.45rem">
+              <a
+                href="mailto:hello@localfoodstop.co.ke"
+                class="footer-link"
+                style="display: flex; align-items: center; gap: 0.5rem"
+                ><i
+                  class="fa-solid fa-envelope"
+                  style="color: var(--primary); width: 16px"
+                ></i
+                >hello@localfoodstop.co.ke</a
+              >
+              <a
+                href="tel:+254712345678"
+                class="footer-link"
+                style="display: flex; align-items: center; gap: 0.5rem"
+                ><i
+                  class="fa-solid fa-phone"
+                  style="color: var(--primary); width: 16px"
+                ></i
+                >+254 (0) 712 345 678</a
+              >
+              <span
+                class="footer-link"
+                style="display: flex; align-items: center; gap: 0.5rem"
+                ><i
+                  class="fa-solid fa-location-dot"
+                  style="color: var(--primary); width: 16px"
+                ></i
+                >Lavington Green, Nairobi, Kenya</span
+              >
+            </div>
+          </div>
+
+          <!-- Link Columns – all in one horizontal row -->
+          <div class="footer-links-row">
+            <div class="footer-link-group">
+              <h4
+                style="
+                  font-size: 0.82rem;
+                  font-weight: 700;
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  margin-bottom: 1rem;
+                  color: var(--text);
+                "
+              >
+                Company
+              </h4>
+              <a href="about.html" class="footer-link" style="display: block"
+                >About Us</a
+              >
+              <a href="menu.html" class="footer-link" style="display: block"
+                >Our Menu</a
+              >
+              <a href="#" class="footer-link" style="display: block">Careers</a>
+              <a href="#" class="footer-link" style="display: block">Blog</a>
+            </div>
+
+            <div class="footer-link-group">
+              <h4
+                style="
+                  font-size: 0.82rem;
+                  font-weight: 700;
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  margin-bottom: 1rem;
+                  color: var(--text);
+                "
+              >
+                Support
+              </h4>
+              <a href="#" class="footer-link" style="display: block"
+                >Help Center</a
+              >
+              <a href="#" class="footer-link" style="display: block">FAQ</a>
+              <a href="contact.html" class="footer-link" style="display: block"
+                >Contact Us</a
+              >
+              <a href="#" class="footer-link" style="display: block"
+                >Delivery Info</a
+              >
+            </div>
+
+            <div class="footer-link-group">
+              <h4
+                style="
+                  font-size: 0.82rem;
+                  font-weight: 700;
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  margin-bottom: 1rem;
+                  color: var(--text);
+                "
+              >
+                Legal
+              </h4>
+              <a href="#" class="footer-link" style="display: block"
+                >Privacy Policy</a
+              >
+              <a href="#" class="footer-link" style="display: block"
+                >Terms of Service</a
+              >
+              <a href="#" class="footer-link" style="display: block"
+                >Cookie Policy</a
+              >
+            </div>
+
+            <div class="footer-link-group">
+              <h4
+                style="
+                  font-size: 0.82rem;
+                  font-weight: 700;
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  margin-bottom: 1rem;
+                  color: var(--text);
+                "
+              >
+                Order
+              </h4>
+              <a href="menu.html" class="footer-link" style="display: block"
+                >Browse Menu</a
+              >
+              <a href="cart.html" class="footer-link" style="display: block"
+                >Your Cart</a
+              >
+              <a href="checkout.html" class="footer-link" style="display: block"
+                >Checkout</a
+              >
+              <a href="wishlist.html" class="footer-link" style="display: block"
+                >My Wishlist</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom-bar">
+          <p style="color: var(--muted); font-size: 0.85rem">
+            &copy; 2026 Local Food Stop — Authentic Kenyan Flavors. All rights
+            reserved.
+          </p>
+          <div class="footer-bottom-links">
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms of Service</a>
+            <a href="#" class="footer-link">Cookie Policy</a>
+          </div>
+          <button
+            id="theme-toggle"
+            style="
+              background: var(--surface);
+              border: 1px solid var(--border);
+              border-radius: 9999px;
+              padding: 0.4rem 1rem;
+              font-size: 0.82rem;
+              cursor: pointer;
+              color: var(--muted);
+              transition: all 0.2s;
+            "
+            title="Toggle theme"
+          >
+            <i class="fa-solid fa-circle-half-stroke"></i> Theme
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script>
+      // ── Init ────────────────────────────────────────────────────────────
+      AOS.init({
+        duration: 750,
+        easing: "ease-out-cubic",
+        once: true,
+        offset: 50,
+      });
+      gsap.registerPlugin(ScrollTrigger);
+
+      // ── Nav scroll effect ────────────────────────────────────────────────
+      const _nav = document.querySelector("nav");
+      if (_nav)
+        window.addEventListener("scroll", () =>
+          _nav.classList.toggle("nav-scrolled", window.scrollY > 60),
+        );
+
+      // ── Mobile menu toggle ───────────────────────────────────────────────
+      const _mb = document.getElementById("menu-btn"),
+        _mm = document.getElementById("mobile-menu");
+      if (_mb && _mm) {
+        _mb.addEventListener("click", () => {
+          _mm.classList.toggle("hidden");
+          _mb.querySelector("i")?.classList.toggle("fa-bars");
+          _mb.querySelector("i")?.classList.toggle("fa-xmark");
+        });
+      }
+      document
+        .querySelectorAll("#mobile-menu a")
+        .forEach((a) =>
+          a.addEventListener("click", () => _mm?.classList.add("hidden")),
+        );
+
+      // ── Active nav link ──────────────────────────────────────────────────
+      const _cp = window.location.pathname.split("/").pop() || "index.html";
+      document.querySelectorAll("nav a[href]").forEach((a) => {
+        if (
+          a.getAttribute("href") === _cp ||
+          a.getAttribute("href") === "./" + _cp
+        ) {
+          a.classList.add("active");
+        }
+      });
+
+      // ── Smooth scroll ────────────────────────────────────────────────────
+      document.querySelectorAll('a[href^="#"]').forEach((a) =>
+        a.addEventListener("click", (e) => {
+          const t = document.querySelector(a.getAttribute("href"));
+          if (t) {
+            e.preventDefault();
+            t.scrollIntoView({ behavior: "smooth" });
+          }
+        }),
+      );
+
+      // ── Toast system ─────────────────────────────────────────────────────
+      window.showToast = (msg, type = "info", dur = 3800) => {
+        const c = document.getElementById("toast-container");
+        if (!c) return;
+        const t = document.createElement("div");
+        t.className = "toast toast-" + type;
+        t.innerHTML =
+          '<i class="fa-solid ' +
+          (type === "success"
+            ? "fa-circle-check"
+            : type === "error"
+              ? "fa-circle-xmark"
+              : "fa-circle-info") +
+          '" style="margin-right:.5rem"></i>' +
+          msg;
+        c.appendChild(t);
+        setTimeout(() => {
+          t.style.opacity = "0";
+          t.style.transform = "translateY(8px)";
+          t.style.transition = ".3s";
+          setTimeout(() => t.remove(), 300);
+        }, dur);
+      };
+
+      // ── GSAP Parallax hero ───────────────────────────────────────────────
+      const _heroImg = document.querySelector(".hero-bg-img");
+      if (_heroImg)
+        gsap.to(_heroImg, {
+          yPercent: 20,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".hero-section",
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+
+      // ── Reveal animations ────────────────────────────────────────────────
+      gsap.utils.toArray("[data-reveal]").forEach((el) =>
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 36 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 88%" },
+          },
+        ),
+      );
+
+      // ── Counter animation ────────────────────────────────────────────────
+      document.querySelectorAll("[data-count]").forEach((el) => {
+        new IntersectionObserver(
+          (entries) => {
+            if (!entries[0].isIntersecting) return;
+            const target = parseFloat(el.dataset.count);
+            const isFloat = target % 1 !== 0;
+            let cur = 0;
+            const dur = 1800;
+            const start = performance.now();
+            const step = (ts) => {
+              const progress = Math.min((ts - start) / dur, 1);
+              const ease = 1 - Math.pow(1 - progress, 4);
+              cur = target * ease;
+              el.textContent = isFloat
+                ? cur.toFixed(1)
+                : Math.round(cur).toLocaleString();
+              if (progress < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          },
+          { threshold: 0.6 },
+        ).observe(el);
+      });
+
+      // ── Dark mode toggle ─────────────────────────────────────────────────
+      const _tt = document.getElementById("theme-toggle");
+      if (_tt) {
+        if (localStorage.getItem("theme") === "dark")
+          document.documentElement.classList.add("dark");
+        _tt.addEventListener("click", () => {
+          const dark = document.documentElement.classList.toggle("dark");
+          localStorage.setItem("theme", dark ? "dark" : "light");
+        });
+      }
+
+      console.log(
+        "[Local Food Stop - Authentic Kenyan Flavors] Powered by JARVIS 🤖",
+      );
+    </script>
+    <script src="js/cart.js"></script>
+  </body>
+</html>

@@ -1,0 +1,209 @@
+{
+  "site_name": "local-food-stop",
+  "title": "Local Food Stop - Authentic Kenyan Flavors",
+  "description": "A comprehensive website for a local food stop, offering authentic Kenyan dishes, easy online ordering, and a seamless delivery experience.",
+  "site_type": "food",
+  "palette_preference": "forest_vanilla",
+  "font_pair": {
+    "heading": "Playfair Display",
+    "body": "DM Sans"
+  },
+  "pages": [
+    {
+      "name": "index",
+      "title": "Home",
+      "filename": "index.html",
+      "sections": [
+        "hero",
+        "delivery-process",
+        "categories",
+        "daily-dishes",
+        "gallery",
+        "cta-banner"
+      ],
+      "description": "Main landing page showcasing the brand, delivery process, food categories, daily specials, and a visual gallery."
+    },
+    {
+      "name": "menu",
+      "title": "Our Menu",
+      "filename": "menu.html",
+      "sections": [
+        "menu-filters",
+        "product-list"
+      ],
+      "description": "Browse our full menu with interactive filtering by main and subcategories, displaying product cards with images, names, descriptions, and prices."
+    },
+    {
+      "name": "product",
+      "title": "Product Details",
+      "filename": "product.html",
+      "sections": [
+        "product-details",
+        "reviews"
+      ],
+      "description": "Detailed view of an individual food item, including high-resolution image, comprehensive description, pricing, purchase options, and customer reviews."
+    },
+    {
+      "name": "cart",
+      "title": "Your Cart",
+      "filename": "cart.html",
+      "sections": [
+        "cart-items",
+        "cart-summary"
+      ],
+      "description": "Review items added to the cart, adjust quantities, remove items, and proceed to checkout."
+    },
+    {
+      "name": "wishlist",
+      "title": "My Wishlist",
+      "filename": "wishlist.html",
+      "sections": [
+        "wishlist-items"
+      ],
+      "description": "View and manage a collection of saved favorite food items for future reference or purchase."
+    },
+    {
+      "name": "checkout",
+      "title": "Checkout",
+      "filename": "checkout.html",
+      "sections": [
+        "checkout-steps"
+      ],
+      "description": "A step-by-step process for completing an order, including personal information, delivery details, and payment options."
+    },
+    {
+      "name": "about",
+      "title": "About Us",
+      "filename": "about.html",
+      "sections": [
+        "company-story",
+        "mission-vision"
+      ],
+      "description": "Learn about the local food stop's history, values, and commitment to authentic Kenyan cuisine."
+    },
+    {
+      "name": "contact",
+      "title": "Contact Us",
+      "filename": "contact.html",
+      "sections": [
+        "contact-form",
+        "location-map",
+        "contact-info"
+      ],
+      "description": "Get in touch with the food stop for inquiries, feedback, or support."
+    },
+    {
+      "name": "login",
+      "title": "Login",
+      "filename": "login.html",
+      "sections": [
+        "login-form"
+      ],
+      "description": "User login page to access personalized features like wishlist and order history."
+    },
+    {
+      "name": "signup",
+      "title": "Sign Up",
+      "filename": "signup.html",
+      "sections": [
+        "signup-form"
+      ],
+      "description": "User registration page to create a new account for ordering and personalized services."
+    }
+  ],
+  "firebase_features": [
+    "firestore",
+    "auth",
+    "storage",
+    "hosting",
+    "functions"
+  ],
+  "firebase_collections": [
+    {
+      "name": "users",
+      "fields": [
+        "uid",
+        "email",
+        "displayName",
+        "address",
+        "phone",
+        "deliveryArea",
+        "createdAt"
+      ]
+    },
+    {
+      "name": "products",
+      "fields": [
+        "id",
+        "name",
+        "description",
+        "price",
+        "category",
+        "subcategory",
+        "imageUrl",
+        "isDailySpecial",
+        "createdAt"
+      ]
+    },
+    {
+      "name": "categories",
+      "fields": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "name": "subcategories",
+      "fields": [
+        "id",
+        "name",
+        "categoryId"
+      ]
+    },
+    {
+      "name": "orders",
+      "fields": [
+        "userId",
+        "items",
+        "totalAmount",
+        "status",
+        "paymentMethod",
+        "deliveryAddress",
+        "deliveryArea",
+        "orderDate",
+        "orderNumber"
+      ]
+    },
+    {
+      "name": "reviews",
+      "fields": [
+        "productId",
+        "userId",
+        "rating",
+        "comment",
+        "createdAt"
+      ]
+    },
+    {
+      "name": "wishlists",
+      "fields": [
+        "userId",
+        "productId",
+        "addedAt"
+      ]
+    },
+    {
+      "name": "galleryImages",
+      "fields": [
+        "id",
+        "imageUrl",
+        "description",
+        "uploadedBy",
+        "uploadedAt"
+      ]
+    }
+  ],
+  "has_auth": true,
+  "has_dashboard": false,
+  "has_payment": true
+}
