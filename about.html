@@ -564,72 +564,7 @@
             <i class="fa-solid fa-heart"></i>
           </a>
         </div>
-        <button
-          id="menu-btn"
-          class="md:hidden text-2xl"
-          aria-label="Toggle mobile menu"
-          style="color: var(--text)"
-        >
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
-      <div
-        id="mobile-menu"
-        class="hidden md:hidden bg-surface absolute top-full left-0 w-full shadow-lg pb-4"
-        style="background-color: var(--surface)"
-      >
-        <div class="flex flex-col items-center space-y-4 pt-4">
-          <a
-            href="index.html"
-            class="hover:text-primary transition-colors duration-300"
-            style="color: var(--text)"
-            >Home</a
-          >
-          <a
-            href="menu.html"
-            class="hover:text-primary transition-colors duration-300"
-            style="color: var(--text)"
-            >Our Menu</a
-          >
-          <a
-            href="about.html"
-            class="text-primary font-semibold transition-colors duration-300"
-            style="color: var(--primary)"
-            >About Us</a
-          >
-          <a
-            href="contact.html"
-            class="hover:text-primary transition-colors duration-300"
-            style="color: var(--text)"
-            >Contact Us</a
-          >
-          <a
-            href="login.html"
-            class="hover:text-primary transition-colors duration-300"
-            style="color: var(--text)"
-            >Login</a
-          >
-          <a
-            href="cart.html"
-            class="relative hover:text-primary transition-colors duration-300"
-            style="color: var(--text)"
-          >
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span
-              class="absolute -top-2 -right-2 bg-accent text-primary text-xs rounded-full h-4 w-4 flex items-center justify-center"
-              style="background-color: var(--accent); color: var(--primary)"
-              >0</span
-            >
-          </a>
-          <a
-            href="wishlist.html"
-            class="hover:text-primary transition-colors duration-300"
-            style="color: var(--text)"
-          >
-            <i class="fa-solid fa-heart"></i>
-          </a>
-        </div>
-      </div>
+        <div class="md:hidden flex items-center space-x-2">\n          <button\n            id="menu-btn"\n            class="text-xl hover:text-primary"\n            aria-label="Toggle mobile menu"\n            style="color: var(--text)"\n          >\n            <i class="fa-solid fa-bars"></i>\n          </button>\n          <div id="user-greeting-mobile" class="hidden cursor-pointer hover:text-primary text-sm" style="color: var(--text)">\n            <i class="fa-solid fa-user-circle mr-1"></i>\n            Guest\n          </div>\n          <a href="cart.html" class="relative p-1 hover:text-primary" style="color: var(--text)">\n            <i class="fa-solid fa-cart-shopping text-lg"></i>\n            <span class="absolute -top-1 -right-1 bg-accent text-primary text-xs rounded-full min-w-[1.1rem] h-[1.1rem] flex items-center justify-center font-bold" style="background-color: var(--accent); color: var(--primary)">0</span>\n          </a>\n          <a href="wishlist.html" class="p-1 hover:text-primary" style="color: var(--text)">\n            <i class="fa-solid fa-heart text-lg"></i>\n          </a>\n        </div>\n      </div>\n      <div\n        id="mobile-menu"\n        class="hidden md:hidden bg-surface absolute top-full left-0 w-full shadow-lg z-40"\n        style="background-color: var(--surface)"\n      >\n        <div class="flex flex-col items-center space-y-3 pt-4 pb-6">\n          <a href="index.html" class="hover:text-primary transition-colors duration-300 text-base font-medium" style="color: var(--text)">Home</a>\n          <a href="menu.html" class="hover:text-primary transition-colors duration-300 text-base font-medium" style="color: var(--text)">Our Menu</a>\n          <a href="about.html" class="text-primary font-semibold transition-colors duration-300 text-base" style="color: var(--primary)">About Us</a>\n          <a href="contact.html" class="hover:text-primary transition-colors duration-300 text-base font-medium" style="color: var(--text)">Contact Us</a>\n          <div id="mobile-user-dropdown" class="w-full flex justify-center mt-2"></div>\n        </div>\n      </div>
     </nav>
 
     <main style="background-color: var(--bg); color: var(--text)">
